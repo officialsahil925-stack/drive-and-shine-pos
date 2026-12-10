@@ -1,0 +1,19 @@
+{
+  "name": "Drive & Shine — Studio POS",
+  "short_name": "Drive & Shine",
+  "description": "Mobile Billing, Logo Digital Receipts & 50-50 Profit Tracker",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0c0c0e",
+  "theme_color": "#d4af37",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='108' fill='%230e0e11'/%3E%3Crect x='18' y='18' width='476' height='476' rx='94' fill='none' stroke='%23d4af37' stroke-width='12'/%3E%3Cpath d='M72 248 C128 176, 224 132, 344 140 C408 144, 444 184, 464 224 L436 232 C400 184, 348 164, 272 164 C188 164, 128 200, 96 248 Z' fill='%23d4af37'/%3E%3Ctext x='256' y='342' text-anchor='middle' fill='%23d4af37' font-family='sans-serif' font-weight='bold' font-size='64'%3ED%26S%3C/text%3E%3Ctext x='256' y='392' text-anchor='middle' fill='%23e5e5ec' font-family='sans-serif' font-weight='600' font-size='26' letter-spacing='4'%3ESTUDIO POS%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
