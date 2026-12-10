@@ -8,62 +8,76 @@
 <link rel="manifest" href="manifest.json">
 <title>Drive &amp; Shine — Master Studio POS</title>
 <style>
-:root{--ac:#d4af37;--ac2:#f3d474;--bg:#08080b;--surf:#121217;--card:#181820;--inp:#0d0d12;--bd:#282834;--txt:#f5f5f7;--mut:#9898a8}
+:root{--ac:#d4af37;--ac2:#f5d77f;--bg:#07070a;--surf:#111116;--card:#17171f;--inp:#0c0c11;--bd:#272733;--txt:#f5f5f7;--mut:#9696a6}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:0 0 76px;background:var(--bg);color:var(--txt)}
+body{margin:0;padding:0 0 78px;background:var(--bg);color:var(--txt)}
 .wrap{max-width:480px;margin:0 auto;padding:10px}
-.hdr{position:sticky;top:0;z-index:30;background:rgba(10,10,14,.95);backdrop-filter:blur(10px);border-bottom:1px solid var(--bd);padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.brand{display:flex;align-items:center;gap:9px;cursor:pointer}
-.lbox{background:linear-gradient(145deg,#181610,#0b0b0e);border:1px solid #4a3f1d;border-radius:11px;padding:5px 8px;display:flex;align-items:center;justify-content:center}
-h1{margin:0;font-size:16px;font-weight:900;letter-spacing:.6px;color:#fff}.ac{color:var(--ac)}
-.sub{font-size:10px;color:var(--mut);margin-top:1px}
-.pill{font-size:10px;padding:4px 9px;border-radius:20px;font-weight:700;background:#1f1f29;color:#d0d0dc;border:1px solid var(--bd);white-space:nowrap}
-.pill.ok{background:#0e2919;color:#6ee7a8;border-color:#1f7a44}.pill.err{background:#2e1317;color:#fca5a5;border-color:#991b1b}
+.hdr{position:sticky;top:0;z-index:30;background:rgba(9,9,13,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0}
+.lbox{background:linear-gradient(145deg,#19160f,#0b0b0e);border:1px solid #4d411c;border-radius:11px;padding:4px 7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;min-width:44px;min-height:36px}
+.lbox img{max-height:30px;max-width:56px;object-fit:contain;border-radius:4px}
+h1{margin:0;font-size:15px;font-weight:900;letter-spacing:.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac{color:var(--ac)}
+.sub{font-size:10px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{font-size:10px;padding:4px 8px;border-radius:20px;font-weight:700;background:#1e1e28;color:#d0d0dc;border:1px solid var(--bd);white-space:nowrap;cursor:pointer}
+.pill.ok{background:#0d2818;color:#6ee7a8;border-color:#1e7541}.pill.err{background:#2d1317;color:#fca5a5;border-color:#991b1b}
 .route{display:none}.route.act{display:block}
 .box{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
-.btitle{font-size:12px;font-weight:800;color:var(--ac);letter-spacing:.4px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.btitle{font-size:11px;font-weight:800;color:var(--ac);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 .kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
-.kpi span{font-size:10px;color:var(--mut);display:block;font-weight:600}.kpi b{font-size:16px;color:#fff;display:block;margin-top:3px;font-weight:800}
+.kpi span{font-size:10px;color:var(--mut);display:block;font-weight:600}.kpi b{font-size:15px;color:#fff;display:block;margin-top:3px;font-weight:800}
 .kpi.gold b{color:var(--ac)}.kpi.grn b{color:#6ee7a8}.kpi.amb b{color:#fbbf24}.kpi.red b{color:#fca5a5}
-.qact{background:var(--card);border:1px solid #30303e;border-radius:12px;padding:11px 6px;text-align:center;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
-.qact b{display:block;font-size:16px;color:var(--ac);margin-bottom:3px}
+.qact{background:var(--card);border:1px solid #2e2e3c;border-radius:12px;padding:10px 5px;text-align:center;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.qact b{display:block;font-size:15px;color:var(--ac);margin-bottom:2px}
 label{display:block;font-size:11px;color:#c8c8d6;margin:7px 0 3px;font-weight:600}
-input,select{width:100%;padding:10px;border-radius:9px;border:1px solid #30303e;background:var(--inp);color:#fff;font-size:14px}
+input,select{width:100%;padding:10px;border-radius:9px;border:1px solid #2f2f3d;background:var(--inp);color:#fff;font-size:14px}
 input:focus,select:focus{outline:none;border-color:var(--ac)}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:3px 0 6px;scrollbar-width:none}
-.chip{flex:0 0 auto;padding:6px 11px;border-radius:20px;background:#1b1b24;border:1px solid #353546;color:#e5e5ef;font-size:11px;font-weight:700;cursor:pointer}
+.chip{flex:0 0 auto;padding:6px 11px;border-radius:20px;background:#1a1a23;border:1px solid #343445;color:#e5e5ef;font-size:11px;font-weight:700;cursor:pointer}
 .chip.on,.chip:active{background:var(--ac);color:#111;border-color:var(--ac)}
-.drw{display:none;margin:8px 0;padding:10px;border-radius:11px;background:#0b0b0f;border:1px solid #343442}
+.drw{display:none;margin:8px 0;padding:10px;border-radius:11px;background:#0a0a0e;border:1px solid #343442}
 .sumbox{margin:11px 0;padding:12px;border-radius:12px;background:linear-gradient(135deg,#15151d 0%,#1d190f 100%);border:1px solid var(--ac)}
 .sl{display:flex;justify-content:space-between;font-size:12px;color:#d0d0dc;margin:2px 0}
 .stotal{display:flex;justify-content:space-between;font-size:18px;font-weight:900;color:var(--ac);margin-top:6px;padding-top:6px;border-top:1px solid #2e2e3a}
 .sprof{display:flex;justify-content:space-between;font-size:11px;color:#6ee7a8;margin-top:5px;font-weight:600}
 .sdue{display:flex;justify-content:space-between;font-size:12px;color:#fbbf24;margin-top:4px;font-weight:700}
-button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px;font-weight:800;cursor:pointer;text-align:center;display:block;text-decoration:none}
+button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px;font-weight:800;cursor:pointer;text-align:center;display:block;text-decoration:none}
 .btn-g{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#111;margin-top:6px}.btn-g:disabled{opacity:.6}
-.btn-wa{background:#25D366;color:#061a0d;margin-top:8px;font-size:15px}
-.btn-b{background:#2563eb;color:#fff;margin-top:7px;font-size:13px;padding:10px}.btn-d{background:#22222c;color:#fff;margin-top:7px;font-size:13px;padding:10px}
+.btn-wa{background:#25D366;color:#061a0d;margin-top:7px;font-size:14px}
+.btn-b{background:#2563eb;color:#fff;margin-top:7px;padding:10px}.btn-d{background:#21212b;color:#fff;margin-top:7px;padding:10px}
 .smb{width:auto;padding:6px 10px;font-size:11px;border-radius:8px;background:#20202a;color:var(--ac);border:1px solid #4a3f1d;font-weight:700}
 .tx{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-bottom:8px;font-size:12px}
-.txh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff}
+.txh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;gap:6px}
 .bdg{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:800}
 .b-paid{background:#14532d;color:#86efac}.b-due{background:#78350f;color:#fde68a}.b-lab{background:#1e3a8a;color:#bfdbfe}
 .acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
 .abtn{width:auto;padding:6px 9px;font-size:11px;border-radius:7px;font-weight:700;text-decoration:none;display:inline-block}
-.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(12,12,16,.97);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;margin:0 auto;padding:5px 2px}
+.nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(11,11,15,.98);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;margin:0 auto;padding:5px 2px}
 .nb{background:none;border:none;color:var(--mut);padding:5px 2px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .nb.act{color:var(--ac)}.nb svg{width:19px;height:19px}
 #doneBox{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#0f2317;border:1px solid #25D366}
 #pngPrev{width:100%;border-radius:10px;margin-top:10px;border:1px solid #3a3a46;display:none}
-#toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:99}
+.prev-th{max-height:54px;border-radius:6px;border:1px solid #3a3a48;margin-top:5px;display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:80;padding:16px;align-items:center;justify-content:center}
+.mcard{background:#14141b;border:1px solid var(--ac);border-radius:16px;padding:16px;max-width:400px;width:100%;text-align:center}
+#toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:99;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="toast"></div>
+<div id="payModal" class="modal" onclick="closePayModal(event)">
+  <div class="mcard">
+    <div style="font-size:14px;font-weight:900;color:var(--ac);letter-spacing:.5px" id="pmTitle">DRIVE &amp; SHINE — SCAN TO PAY</div>
+    <div id="pmSub" class="sub" style="margin-bottom:10px">Instant UPI / Bank Transfer</div>
+    <div id="pmQrArea" style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:4px auto"></div>
+    <div id="pmDetails" style="text-align:left;background:#0c0c10;border:1px solid #2c2c38;border-radius:10px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5"></div>
+    <button type="button" class="btn-wa" onclick="sharePayDetails()">Share QR &amp; Bank Details on WhatsApp</button>
+    <button type="button" class="btn-d" onclick="hidePayModal()">Close</button>
+  </div>
+</div>
 <div class="hdr">
-  <div class="brand" onclick="go('home')"><div id="hdrLogo" class="lbox"></div><div><h1 id="hdrTitle">DRIVE <span class="ac">&amp;</span> SHINE</h1><div id="hdrSub" class="sub">Balitikuri, Howrah • Master POS</div></div></div>
-  <div style="display:flex;align-items:center;gap:5px"><button type="button" id="instBtn" class="smb" style="display:none" onclick="doInstall()">Install</button><span id="connPill" class="pill" onclick="go('studio')">Connecting...</span></div>
+  <div class="brand" onclick="go('home')"><div id="hdrLogo" class="lbox"></div><div style="min-width:0"><h1 id="hdrTitle">DRIVE <span class="ac">&amp;</span> SHINE</h1><div id="hdrSub" class="sub">Balitikuri, Howrah • Master POS</div></div></div>
+  <div style="display:flex;align-items:center;gap:5px;flex-shrink:0"><button type="button" id="instBtn" class="smb" style="display:none" onclick="doInstall()">Install</button><span id="connPill" class="pill" onclick="go('studio')">Connecting...</span></div>
 </div>
 <div class="wrap">
   <div id="apiBox" class="box" style="display:none;border-color:var(--ac)">
@@ -84,13 +98,13 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
       <div class="sl"><span>Aaj Shop Expense</span><b id="hExp" style="color:#93c5fd">₹0</b></div>
     </div>
     <div class="box">
-      <div class="btitle">Quick Actions</div>
+      <div class="btitle"><span>Quick Actions</span><span id="roleBadge" class="sub" style="color:var(--ac)">Master Mode</span></div>
       <div class="g3">
         <div class="qact" onclick="go('bill')"><b>+</b>New Sale Bill</div>
+        <div class="qact" onclick="openPayModal()"><b>▣</b>Receive QR/Bank</div>
         <div class="qact" onclick="go('parties')"><b>👤</b>Parties</div>
         <div class="qact" onclick="go('expense')"><b>₹</b>Add Expense</div>
         <div class="qact" onclick="go('hisab')"><b>🧾</b>All Bills</div>
-        <div class="qact" onclick="go('studio');tog('pkgMgr')"><b>+</b>Add Rate</div>
         <div class="qact" onclick="refreshDash()"><b>↻</b>Sync Sheet</div>
       </div>
     </div>
@@ -98,9 +112,9 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
   </section>
   <section id="rt-bill" class="route">
     <div class="box">
-      <div class="btitle"><span>Create Sale Invoice</span><button type="button" class="smb" onclick="go('studio');tog('pkgMgr')">+ Menu Rate</button></div>
+      <div class="btitle"><span>Create Sale Invoice</span><button type="button" class="smb" onclick="go('studio')">+ Menu Rate</button></div>
       <form id="jobForm">
-        <div class="g2"><div><label>1. Party / Customer Name *</label><input id="name" list="partyDL" required placeholder="e.g. Rahul Das"><datalist id="partyDL"></datalist></div><div><label>2. WhatsApp Phone</label><input id="phone" type="tel" maxlength="14" placeholder="10-digit"></div></div>
+        <div class="g2"><div><label>1. Party / Customer Name *</label><input id="name" list="partyDL" required placeholder="e.g. Rahul Das"><datalist id="partyDL"></datalist></div><div><label>2. Customer WhatsApp No.</label><input id="phone" type="tel" maxlength="15" placeholder="e.g. 9876543210"></div></div>
         <label id="lblVeh">3. Vehicle Model / Reg No. *</label><input id="vehicle" required placeholder="e.g. Swift WB12AB1234">
         <label>4. Quick Service Tap ya Full Menu</label>
         <div class="chips">
@@ -115,7 +129,7 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
         <div class="g2"><div><label>Custom Item / Service</label><input id="customSvc" placeholder="Optional override"></div><div><label>Rate (₹) *</label><input id="customRate" class="num" type="number" min="0" value="0" required></div></div>
         <div class="g2"><div><label>5. Add-on Service</label><select id="addon"></select></div><div><label>Add-on Rate (₹)</label><input id="addonRate" class="num" type="number" min="0" value="0"></div></div>
         <div class="g2"><div><label>6. Pre-Wash Needed?</label><select id="preWash"><option>Yes</option><option>No</option></select></div><div><label>7. Discount (₹)</label><input id="discount" class="num" type="number" value="0" min="0"></div></div>
-        <div class="g2"><div><label>8. Payment Mode</label><select id="paymentMode"><option>UPI</option><option>Cash</option><option>Split</option></select></div><div><label>9. Payment Status</label><select id="paymentStatus"><option>Full Paid</option><option>Advance / Partial</option><option>Pending</option></select></div></div>
+        <div class="g2"><div><label>8. Payment Mode</label><select id="paymentMode"><option>UPI</option><option>Cash</option><option>Bank Transfer</option><option>Split</option></select></div><div><label>9. Payment Status</label><select id="paymentStatus"><option>Full Paid</option><option>Advance / Partial</option><option>Pending</option></select></div></div>
         <div id="paidRow" style="display:none"><label style="color:#fbbf24">Received Today (₹)</label><input id="amtPaid" class="num" type="number" min="0" value="0"></div>
         <div class="g2"><div><label>10. Received By</label><select id="receivedBy"><option>Shop Cashbox</option><option>Sahil</option><option>Partner</option><option>Split</option></select></div><div><label>11. Labour Paid?</label><select id="labourPaid"><option>Pending</option><option>Paid</option></select></div></div>
         <div class="g2"><div><label>12. Lead Source</label><select id="leadSource"><option>Walk-in</option><option>Google Maps</option><option>Insta/FB</option><option>Referral/Repeat</option></select></div><div><label>Notes (Optional)</label><input id="notes" placeholder="Remarks"></div></div>
@@ -140,8 +154,9 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
       </form>
       <div id="doneBox">
         <div id="okMsg" style="color:#6ee7a8;font-weight:700;font-size:13px">Saved!</div>
-        <button type="button" class="btn-wa" onclick="shareLogoBill()">Send Branded Logo Bill on WhatsApp</button>
-        <div class="g2" style="margin-top:7px"><a id="waLink" class="btn-d" style="margin:0" target="_blank" rel="noopener noreferrer">Text WhatsApp</a><button type="button" class="btn-d" style="margin:0" onclick="dlPng()">Save PNG</button></div>
+        <a id="waDirect" class="btn-wa" target="_blank" rel="noopener noreferrer">1. Direct WhatsApp Chat (Customer No.)</a>
+        <div class="g2" style="margin-top:7px"><button type="button" class="btn-b" style="margin:0" onclick="shareLogoBill()">2. Share Logo PNG</button><button type="button" class="btn-d" style="margin:0" onclick="dlPng()">Save PNG + Copy</button></div>
+        <div class="sub" style="margin-top:5px;color:#a7f3d0">Tip: Button 1 seedha customer ke number par bill + payment details kholega. Button 2 se Logo PNG photo bhej sakte ho.</div>
         <img id="pngPrev" alt="Branded Digital Invoice">
         <button type="button" class="btn-d" onclick="resetForm()">+ New Sale Bill</button>
       </div>
@@ -176,8 +191,12 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
     <div class="box"><div class="btitle">Recent Expenses</div><div id="expList"><div class="sub">No expenses yet.</div></div></div>
   </section>
   <section id="rt-studio" class="route">
-    <div class="box">
-      <div class="btitle"><span>1-Tap White-Label Business Presets</span><span class="sub">For Clients</span></div>
+    <div class="box" style="border-color:#3a321a">
+      <div class="btitle"><span id="modeTitle">Master Builder Mode (Admin)</span><button type="button" id="lockBtn" class="smb" onclick="toggleClientLock()">Lock Client Mode</button></div>
+      <div id="modeSub" class="sub">Client Mode lock karne par developer/preset options hide ho jayenge aur party ko sirf apna shop profile dikhega.</div>
+    </div>
+    <div id="masterOnlyBox" class="box">
+      <div class="btitle"><span>White-Label Client Builder</span><span class="sub">SaaS Mode</span></div>
       <div class="chips"><button type="button" class="chip" onclick="applyPreset('auto')">Drive &amp; Shine</button><button type="button" class="chip" onclick="applyPreset('salon')">Salon &amp; Spa</button><button type="button" class="chip" onclick="applyPreset('gym')">Fitness Gym</button><button type="button" class="chip" onclick="applyPreset('clinic')">Clinic / Doctor</button><button type="button" class="chip" onclick="applyPreset('store')">Retail Shop</button></div>
       <label>Apps Script Backend URL (/exec)</label><input id="sGas" placeholder="https://script.google.com/macros/s/.../exec">
       <div class="g2"><div><label>Business Name</label><input id="bName"></div><div><label>Tagline / Subtitle</label><input id="bSub"></div></div>
@@ -186,12 +205,26 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
         <div><label>Brand Emblem</label><select id="bLogo"><option value="car">Sports Coupe (Drive &amp; Shine)</option><option value="salon">Salon Scissors</option><option value="gym">Gym Dumbbell</option><option value="clinic">Medical Cross</option><option value="store">Retail Storefront</option></select></div>
         <div><label>Accent Theme</label><select id="bCol"><option value="#d4af37">Champagne Gold</option><option value="#10b981">Emerald Green</option><option value="#3b82f6">Royal Blue</option><option value="#ef4444">Crimson Red</option></select></div>
       </div>
+      <div class="g2">
+        <div><label>Upload Custom Logo (PNG/JPG)</label><input type="file" accept="image/*" onchange="upAsset(this,'logo')"><img id="logoTh" class="prev-th" alt="Logo"><button type="button" id="clrLogo" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('logo')">Remove Logo</button></div>
+        <div><label>Admin PIN (4-Digit)</label><input id="bPin" maxlength="6" placeholder="2060"></div>
+      </div>
       <div class="g2"><div><label>Item Field Label</label><input id="bItemLbl"></div><div><label>50-50 Partner Split</label><select id="bSplit"><option value="1">ON (50-50 Split)</option><option value="0">OFF (Solo Owner)</option></select></div></div>
-      <label>Shop UPI ID (Auto QR Code on Every Bill)</label><input id="sUpi" placeholder="e.g. 6292070697@ybl">
+      <label>Google Sheet Link (Optional)</label><input id="sUrl">
+      <button type="button" class="btn-d" style="color:var(--ac);border:1px solid #4a3f1d" onclick="copyClientLink()">Copy 1-Tap Client Setup Link</button>
+    </div>
+    <div class="box">
+      <div class="btitle"><span>Shop Payment, QR &amp; Bank Details</span><span class="sub">On Every Bill</span></div>
+      <label>Shop UPI ID (e.g. 6292070697@ybl)</label><input id="sUpi" placeholder="6292070697@ybl">
+      <label>Upload Payment QR Code Photo (GPay / PhonePe / Bank QR)</label>
+      <input type="file" accept="image/*" onchange="upAsset(this,'qr')">
+      <img id="qrTh" class="prev-th" alt="Payment QR">
+      <button type="button" id="clrQr" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('qr')">Remove Uploaded QR</button>
+      <div class="g2"><div><label>Account Holder Name</label><input id="bkHold" placeholder="e.g. Sahil Parveez"></div><div><label>Bank Name</label><input id="bkName" placeholder="e.g. SBI / HDFC"></div></div>
+      <div class="g2"><div><label>Account Number</label><input id="bkAcc" placeholder="e.g. 12345678901"></div><div><label>IFSC Code</label><input id="bkIfsc" placeholder="e.g. SBIN0001234"></div></div>
       <label>Google Maps Review Link</label><input id="sRev" placeholder="https://maps.app.goo.gl/...">
       <div class="g2"><div><label>Instagram / Handle</label><input id="bSoc"></div><div><label>Closing Report Email</label><input id="sEmail" type="email"></div></div>
-      <label>Google Sheet Link (Optional)</label><input id="sUrl">
-      <button type="button" class="btn-b" onclick="saveCfg()">Save Brand &amp; Studio Settings</button>
+      <button type="button" class="btn-b" onclick="saveCfg()">Save All Brand &amp; Payment Settings</button>
       <div class="g2" style="margin-top:7px"><button type="button" id="trigBtn" class="btn-d" style="margin:0" onclick="toggleTrig()">9:30 PM Auto Report</button><button type="button" class="btn-d" style="margin:0;color:#6ee7a8" onclick="testEmail()">Send Report Now</button></div>
     </div>
     <div class="box">
@@ -213,17 +246,21 @@ button,.wa{width:100%;padding:12px;border:none;border-radius:10px;font-size:14px
   <button type="button" id="nav-hisab" class="nb" onclick="go('hisab')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Bills</button>
   <button type="button" id="nav-studio" class="nb" onclick="go('studio')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Studio</button>
 </nav>
-<canvas id="invCanvas" width="760" height="1080" style="display:none"></canvas>
+<canvas id="invCanvas" width="760" height="1140" style="display:none"></canvas>
 <script>
 var PRESETS={auto:{name:'DRIVE & SHINE',sub:'CAR & BIKE DETAILING STUDIO',addr:'Balitikuri, Near HP Petrol Pump, Howrah | Ph: 6292070697',logo:'car',col:'#d4af37',itemLbl:'Vehicle Model / Reg No.',split:'1',soc:'@driveandshine.studio'},salon:{name:'LUXE SALON & SPA',sub:'HAIR • SKIN • GROOMING STUDIO',addr:'Howrah | Ph: 9800000000',logo:'salon',col:'#d4af37',itemLbl:'Stylist / Service Note',split:'0',soc:'@luxesalon'},gym:{name:'IRON PULSE FITNESS',sub:'STRENGTH & TRANSFORMATION CLUB',addr:'Howrah | Ph: 9800000000',logo:'gym',col:'#10b981',itemLbl:'Plan Duration / Batch',split:'0',soc:'@ironpulse'},clinic:{name:'CAREPLUS CLINIC',sub:'CONSULTATION & DIAGNOSTICS',addr:'Howrah | Ph: 9800000000',logo:'clinic',col:'#3b82f6',itemLbl:'Patient Age / Ref',split:'0',soc:'@careplus'},store:{name:'ROYAL TRADERS',sub:'PREMIUM RETAIL & BILLING',addr:'Howrah | Ph: 9800000000',logo:'store',col:'#ef4444',itemLbl:'Item / Order Ref',split:'0',soc:'@royaltraders'}};
 var DEFAULTS=[{"n":"Glass Clean / Water-Spot - Car","r":299,"pw":0,"ch":30,"mt":20,"lb":50},{"n":"Bike Express Gloss Polish - Bike","r":399,"pw":80,"ch":50,"mt":20,"lb":80},{"n":"Bike Full Rubbing & Polish - Bike","r":599,"pw":80,"ch":90,"mt":40,"lb":130},{"n":"Bike 9H Ceramic Coating - Bike","r":2499,"pw":80,"ch":500,"mt":120,"lb":350},{"n":"Headlight Restoration (Pair) - Hatchback","r":799,"pw":0,"ch":70,"mt":50,"lb":150},{"n":"Headlight Restoration (Pair) - Sedan","r":899,"pw":0,"ch":70,"mt":50,"lb":150},{"n":"Headlight Restoration (Pair) - SUV","r":999,"pw":0,"ch":80,"mt":60,"lb":180},{"n":"Deep Interior Vacuum & Spa - Hatchback","r":1099,"pw":0,"ch":110,"mt":60,"lb":200},{"n":"Deep Interior Vacuum & Spa - Sedan","r":1299,"pw":0,"ch":130,"mt":70,"lb":250},{"n":"Deep Interior Vacuum & Spa - SUV","r":1599,"pw":0,"ch":160,"mt":80,"lb":300},{"n":"Express Gloss Polish - Hatchback","r":1299,"pw":250,"ch":120,"mt":80,"lb":200},{"n":"Express Gloss Polish - Sedan","r":1599,"pw":250,"ch":140,"mt":90,"lb":250},{"n":"Express Gloss Polish - SUV","r":1899,"pw":250,"ch":170,"mt":100,"lb":300},{"n":"Machine Rubbing & Swirl Removal - Hatchback","r":2199,"pw":250,"ch":220,"mt":130,"lb":350},{"n":"Machine Rubbing & Swirl Removal - Sedan","r":2599,"pw":250,"ch":260,"mt":150,"lb":400},{"n":"Machine Rubbing & Swirl Removal - SUV","r":3199,"pw":250,"ch":320,"mt":180,"lb":500},{"n":"Full Combo (Rubbing + Polish + Interior) - Hatchback","r":2999,"pw":250,"ch":330,"mt":170,"lb":500},{"n":"Full Combo (Rubbing + Polish + Interior) - Sedan","r":3599,"pw":250,"ch":380,"mt":200,"lb":600},{"n":"Full Combo (Rubbing + Polish + Interior) - SUV","r":4399,"pw":250,"ch":450,"mt":250,"lb":750},{"n":"Teflon / Paint Sealant - Hatchback","r":3499,"pw":250,"ch":400,"mt":180,"lb":550},{"n":"Teflon / Paint Sealant - Sedan","r":4199,"pw":250,"ch":460,"mt":210,"lb":650},{"n":"Teflon / Paint Sealant - SUV","r":4999,"pw":250,"ch":550,"mt":250,"lb":750},{"n":"9H Ceramic Coating (1-2 Yr) - Hatchback","r":8999,"pw":250,"ch":1800,"mt":450,"lb":1200},{"n":"9H Ceramic Coating (1-2 Yr) - Sedan","r":10499,"pw":250,"ch":2100,"mt":500,"lb":1400},{"n":"9H Ceramic Coating (1-2 Yr) - SUV","r":12999,"pw":250,"ch":2500,"mt":550,"lb":1600},{"n":"Graphene Coating (3-5 Yr) - Hatchback","r":12999,"pw":250,"ch":2400,"mt":500,"lb":1500},{"n":"Graphene Coating (3-5 Yr) - Sedan","r":14999,"pw":250,"ch":2800,"mt":550,"lb":1700},{"n":"Graphene Coating (3-5 Yr) - SUV","r":17999,"pw":250,"ch":3400,"mt":650,"lb":2000},{"n":"TPU PPF Paint Protection - Partial / Full","r":25000,"pw":250,"ch":9000,"mt":800,"lb":3000}];
-var pkgMap={},brand=Object.assign({},PRESETS.auto),cfg={upiId:'',reviewUrl:'',reportEmail:'',autoReport:false},dashData=null,jobFilter='all',partyMap={},lastInv='',lastPng='',lastInvNo='DS-BILL',photos={before:'',after:''},defPrompt=null;
+var pkgMap={},brand=Object.assign({pin:'2060',locked:'0',bkHold:'',bkName:'',bkAcc:'',bkIfsc:''},PRESETS.auto),cfg={upiId:'',reviewUrl:'',reportEmail:'',autoReport:false},dashData=null,jobFilter='all',partyKeys=[],partyMap={},lastInv='',lastPng='',lastInvNo='DS-BILL',photos={before:'',after:''},assets={logo:'',qr:''},defPrompt=null;
 function $(id){return document.getElementById(id);}
 function fmt(n){return '₹'+Number(n||0).toLocaleString('en-IN');}
 function esc(s){var d=document.createElement('div');d.textContent=String(s||'');return d.innerHTML;}
-function toast(m){var t=$('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2500);}
+function cleanPhone(p){var d=String(p||'').replace(/\D/g,'');return d.length>=10?d.slice(-10):'';}
+function waDirectUrl(ph,txt){var c=cleanPhone(ph);return (c?('https://api.whatsapp.com/send?phone=91'+c+'&text='):'https://api.whatsapp.com/send?text=')+encodeURIComponent(txt);}
+function toast(m){var t=$('toast');t.innerText=m;t.style.display='block';setTimeout(function(){t.style.display='none';},2600);}
 function tog(id){var e=$(id);e.style.display=(e.style.display==='block')?'none':'block';}
-function go(rt){document.querySelectorAll('.route').forEach(function(el){el.classList.remove('act');});document.querySelectorAll('.nb').forEach(function(el){el.classList.remove('act');});var sec=$('rt-'+rt);if(sec)sec.classList.add('act');var nb=$('nav-'+rt);if(nb)nb.classList.add('act');if(location.hash!=='#/'+rt)history.replaceState(null,'','#/'+rt);window.scrollTo(0,0);}
+function hidePayModal(){$('payModal').style.display='none';}
+function closePayModal(e){if(e&&e.target===$('payModal'))hidePayModal();}
+function go(rt){document.querySelectorAll('.route').forEach(function(el){el.classList.remove('act');});document.querySelectorAll('.nb').forEach(function(el){el.classList.remove('act');});var sec=$('rt-'+rt);if(sec)sec.classList.add('act');var nb=$('nav-'+rt);if(nb)nb.classList.add('act');if(location.hash.indexOf('#cfg=')!==0&&location.hash!=='#/'+rt)history.replaceState(null,'','#/'+rt);window.scrollTo(0,0);}
 window.addEventListener('hashchange',function(){var r=(location.hash||'').replace('#/','');if($('rt-'+r))go(r);});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
 window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();defPrompt=e;$('instBtn').style.display='inline-block';});
@@ -237,40 +274,32 @@ function logoSvg(type,col){
   if(type==='store')return '<svg width="30" height="24" viewBox="0 0 36 30" fill="none"><path d="M4 11 L8 4 H28 L32 11 Z" fill="'+col+'"/><rect x="6" y="12" width="24" height="14" stroke="'+col+'" stroke-width="2.5"/></svg>';
   return '<svg width="52" height="26" viewBox="0 0 180 72" fill="none"><path d="M10 48 C30 28, 64 12, 108 12 C136 12, 156 22, 172 38 L160 42 C145 28, 125 20, 102 20 C68 20, 42 32, 22 49 Z" fill="'+col+'"/><path d="M58 28 C80 19, 112 19, 134 29 L120 33 C102 26, 80 26, 62 33 Z" fill="#f7e39c"/><path d="M18 53 L162 53" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/><path d="M42 59 L138 59" stroke="#f7e39c" stroke-width="1.8" stroke-linecap="round"/></svg>';
 }
+function loadAssets(){assets.logo=localStorage.getItem('DS_LOGO_IMG')||'';assets.qr=localStorage.getItem('DS_QR_IMG')||'';$('logoTh').src=assets.logo||'';$('logoTh').style.display=assets.logo?'block':'none';$('clrLogo').style.display=assets.logo?'inline-block':'none';$('qrTh').src=assets.qr||'';$('qrTh').style.display=assets.qr?'block':'none';$('clrQr').style.display=assets.qr?'inline-block':'none';}
+function upAsset(inp,kind){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(ev){var im=new Image();im.onload=function(){var max=kind==='logo'?180:260,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);var data=c.toDataURL('image/png');assets[kind]=data;localStorage.setItem(kind==='logo'?'DS_LOGO_IMG':'DS_QR_IMG',data);loadAssets();applyBrand();toast((kind==='logo'?'Custom Logo':'Payment QR')+' uploaded!');};im.src=ev.target.result;};rd.readAsDataURL(f);}
+function clrAsset(kind){assets[kind]='';localStorage.removeItem(kind==='logo'?'DS_LOGO_IMG':'DS_QR_IMG');loadAssets();applyBrand();toast('Removed!');}
+function applyClientModeUI(){var locked=brand.locked==='1';$('masterOnlyBox').style.display=locked?'none':'block';$('modeTitle').innerText=locked?'Client Shop Profile (Locked)':'Master Builder Mode (Admin)';$('modeSub').innerText=locked?'Shop profile active. Master white-label controls locked.':'Client Mode lock karne par party ko sirf apna shop profile dikhega.';$('lockBtn').innerText=locked?'Unlock Master':'Lock Client Mode';$('roleBadge').innerText=locked?'Shop Mode':'Master Mode';}
+function toggleClientLock(){if(brand.locked==='1'){$('modeSub').innerHTML='Enter 4-Digit Admin PIN: <input id="pinTry" type="password" maxlength="6" style="width:110px;display:inline-block;padding:5px 8px;margin:0 4px"> <button type="button" class="smb" onclick="verifyPin()">Unlock</button>';return;}brand.pin=$('bPin').value.trim()||brand.pin||'2060';brand.locked='1';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Client Mode Locked! PIN: '+brand.pin);}
+function verifyPin(){var v=($('pinTry')?$('pinTry').value.trim():'');if(v===(brand.pin||'2060')){brand.locked='0';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Master Mode Unlocked!');}else toast('Wrong PIN!');}
+function copyClientLink(){var pack={g:getGasUrl(),b:{name:$('bName').value.trim(),sub:$('bSub').value.trim(),addr:$('bAddr').value.trim(),logo:$('bLogo').value,col:$('bCol').value,itemLbl:$('bItemLbl').value.trim(),split:$('bSplit').value,soc:$('bSoc').value.trim(),bkHold:$('bkHold').value.trim(),bkName:$('bkName').value.trim(),bkAcc:$('bkAcc').value.trim(),bkIfsc:$('bkIfsc').value.trim(),locked:'1',pin:$('bPin').value.trim()||'2060'},u:$('sUpi').value.trim(),r:$('sRev').value.trim()};var url=location.origin+location.pathname+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(pack)))));if(navigator.clipboard)navigator.clipboard.writeText(url).catch(function(){});window.open(waDirectUrl('','Aapka Custom Digital Billing & Google Review App ready hai! Is link ko Chrome me khol kar Install App dabao:\n'+url),'_blank');toast('Client Setup Link copied & ready!');}
+function checkHashCfg(){if(location.hash.indexOf('#cfg=')!==0)return;try{var obj=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(5))))));if(obj.g)localStorage.setItem('DS_GAS_URL',obj.g);if(obj.b){brand=Object.assign({},brand,obj.b);localStorage.setItem('DS_BRAND',JSON.stringify(brand));}if(obj.u)cfg.upiId=obj.u;if(obj.r)cfg.reviewUrl=obj.r;history.replaceState(null,'',location.pathname);toast('Client App Auto-Configured!');}catch(e){}}
 function applyBrand(){
-  try{var sb=JSON.parse(localStorage.getItem('DS_BRAND')||'null');if(sb)brand=Object.assign({},PRESETS.auto,sb);}catch(e){}
-  document.documentElement.style.setProperty('--ac',brand.col||'#d4af37');$('hdrLogo').innerHTML=logoSvg(brand.logo||'car',brand.col||'#d4af37');
+  try{var sb=JSON.parse(localStorage.getItem('DS_BRAND')||'null');if(sb)brand=Object.assign({},brand,sb);}catch(e){}
+  document.documentElement.style.setProperty('--ac',brand.col||'#d4af37');$('hdrLogo').innerHTML=assets.logo?('<img src="'+assets.logo+'" alt="Logo">'):logoSvg(brand.logo||'car',brand.col||'#d4af37');
   var nm=(brand.name||'DRIVE & SHINE').toUpperCase();$('hdrTitle').innerHTML=nm.indexOf('&')>-1?nm.replace('&','<span class="ac">&amp;</span>'):esc(nm);
   $('hdrSub').innerText=(brand.addr||'Balitikuri, Howrah').split('|')[0].trim()+' • Master POS';$('lblVeh').innerText='3. '+(brand.itemLbl||'Vehicle Model / Reg No.')+' *';
   $('hProfLbl').innerText=brand.split==='0'?'Aaj Net Profit':'Aaj Profit (50% Each)';
-  $('bName').value=brand.name||'';$('bSub').value=brand.sub||'';$('bAddr').value=brand.addr||'';$('bLogo').value=brand.logo||'car';$('bCol').value=brand.col||'#d4af37';$('bItemLbl').value=brand.itemLbl||'Vehicle Model / Reg No.';$('bSplit').value=brand.split||'1';$('bSoc').value=brand.soc||'';
+  $('bName').value=brand.name||'';$('bSub').value=brand.sub||'';$('bAddr').value=brand.addr||'';$('bLogo').value=brand.logo||'car';$('bCol').value=brand.col||'#d4af37';$('bItemLbl').value=brand.itemLbl||'Vehicle Model / Reg No.';$('bSplit').value=brand.split||'1';$('bSoc').value=brand.soc||'';$('bPin').value=brand.pin||'2060';$('bkHold').value=brand.bkHold||'';$('bkName').value=brand.bkName||'';$('bkAcc').value=brand.bkAcc||'';$('bkIfsc').value=brand.bkIfsc||'';applyClientModeUI();
 }
-function applyPreset(k){if(!PRESETS[k])return;brand=Object.assign({},PRESETS[k]);applyBrand();toast('Preset loaded: '+brand.name+' (Tap Save below)');}
+function applyPreset(k){if(!PRESETS[k])return;brand=Object.assign({},brand,PRESETS[k]);applyBrand();toast('Preset loaded: '+brand.name+' (Tap Save below)');}
 function quickPick(val){var p=$('pkg');if(val==='CUSTOM'||pkgMap[val]){p.value=val;onPkgChange();if(val==='CUSTOM')$('customSvc').focus();}}
-function buildMenu(list){
-  var p=$('pkg'),a=$('addon'),cp=p.value,ca=a.value;pkgMap={};p.innerHTML='<option value="CUSTOM">-- Custom Service / Apna Rate Daalo --</option>';a.innerHTML='<option value="None">None (₹0)</option>';
-  list.forEach(function(it){if(!it||!it.n)return;pkgMap[it.n]=it;p.add(new Option(it.n+' — '+fmt(it.r),it.n));a.add(new Option(it.n+' (+'+fmt(it.r)+')',it.n));});
-  if(cp&&(cp==='CUSTOM'||pkgMap[cp]))p.value=cp;if(ca&&(ca==='None'||pkgMap[ca]))a.value=ca;
-}
+function buildMenu(list){var p=$('pkg'),a=$('addon'),cp=p.value,ca=a.value;pkgMap={};p.innerHTML='<option value="CUSTOM">-- Custom Service / Apna Rate Daalo --</option>';a.innerHTML='<option value="None">None (₹0)</option>';list.forEach(function(it){if(!it||!it.n)return;pkgMap[it.n]=it;p.add(new Option(it.n+' — '+fmt(it.r),it.n));a.add(new Option(it.n+' (+'+fmt(it.r)+')',it.n));});if(cp&&(cp==='CUSTOM'||pkgMap[cp]))p.value=cp;if(ca&&(ca==='None'||pkgMap[ca]))a.value=ca;}
 function syncCosts(){var p1=pkgMap[$('pkg').value]||null,p2=pkgMap[$('addon').value]||null,pwYes=$('preWash').value==='Yes';$('pwCost').value=pwYes?(p1?p1.pw:250):0;$('chemCost').value=(p1?p1.ch:0)+(p2?p2.ch:0);$('maintCost').value=(p1?p1.mt:0)+(p2?p2.mt:0);$('labCost').value=(p1?p1.lb:0)+(p2?p2.lb:0);calc();}
 function onPkgChange(){var p1=pkgMap[$('pkg').value]||null;if(p1)$('customRate').value=p1.r;syncCosts();}
 function onAddonChange(){var p2=pkgMap[$('addon').value]||null;$('addonRate').value=p2?p2.r:0;syncCosts();}
 function syncPreWash(){var p1=pkgMap[$('pkg').value]||null;$('pwCost').value=($('preWash').value==='Yes')?(p1?p1.pw:250):0;calc();}
 function onPayStatus(){$('paidRow').style.display=($('paymentStatus').value==='Advance / Partial')?'block':'none';calc();}
-function calc(){
-  var r1=Number($('customRate').value)||0,r2=Number($('addonRate').value)||0,disc=Number($('discount').value)||0,sub=r1+r2,fin=Math.max(0,sub-disc),st=$('paymentStatus').value;
-  var paid=st==='Full Paid'?fin:(st==='Pending'?0:Math.min(fin,Math.max(0,Number($('amtPaid').value)||0))),due=Math.max(0,fin-paid);
-  var cost=(Number($('pwCost').value)||0)+(Number($('chemCost').value)||0)+(Number($('maintCost').value)||0)+(Number($('labCost').value)||0)+(Number($('extraExpense').value)||0),prof=fin-cost;
-  $('subShow').innerText=fmt(sub);$('discShow').innerText='-'+fmt(disc);$('finShow').innerText=fmt(fin);$('costShow').innerText='Est. Cost: '+fmt(cost);
-  $('profShow').innerText=brand.split==='0'?('Net Profit: '+fmt(prof)):('Profit: '+fmt(prof)+' (50%: '+fmt(Math.round(prof/2))+')');
-  var ds=$('dueShow');if(st!=='Full Paid'){ds.style.display='flex';ds.innerHTML='<span>Paid Today: '+fmt(paid)+'</span><span>Due: '+fmt(due)+'</span>';}else ds.style.display='none';
-  return {r1:r1,r2:r2,sub:sub,disc:disc,fin:fin,paid:paid,due:due,cost:cost,prof:prof};
-}
-function prepImg(inp,key){
-  var f=inp.files&&inp.files[0],stEl=$(key==='before'?'stBefore':'stAfter');if(!f){photos[key]='';stEl.innerText='None';return;}
-  var rd=new FileReader();rd.onerror=function(){photos[key]='';stEl.innerText='Skipped';};
-  rd.onload=function(ev){var im=new Image();im.onerror=function(){photos[key]='';stEl.innerText='Skipped';};im.onload=function(){var max=900,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);photos[key]=c.toDataURL('image/jpeg',0.72);stEl.innerText='Ready (~'+Math.round(photos[key].length*0.75/1024)+'KB)';};im.src=ev.target.result;};rd.readAsDataURL(f);
-}
+function calc(){var r1=Number($('customRate').value)||0,r2=Number($('addonRate').value)||0,disc=Number($('discount').value)||0,sub=r1+r2,fin=Math.max(0,sub-disc),st=$('paymentStatus').value,paid=st==='Full Paid'?fin:(st==='Pending'?0:Math.min(fin,Math.max(0,Number($('amtPaid').value)||0))),due=Math.max(0,fin-paid),cost=(Number($('pwCost').value)||0)+(Number($('chemCost').value)||0)+(Number($('maintCost').value)||0)+(Number($('labCost').value)||0)+(Number($('extraExpense').value)||0),prof=fin-cost;$('subShow').innerText=fmt(sub);$('discShow').innerText='-'+fmt(disc);$('finShow').innerText=fmt(fin);$('costShow').innerText='Est. Cost: '+fmt(cost);$('profShow').innerText=brand.split==='0'?('Net Profit: '+fmt(prof)):('Profit: '+fmt(prof)+' (50%: '+fmt(Math.round(prof/2))+')');var ds=$('dueShow');if(st!=='Full Paid'){ds.style.display='flex';ds.innerHTML='<span>Paid Today: '+fmt(paid)+'</span><span>Due: '+fmt(due)+'</span>';}else ds.style.display='none';return {r1:r1,r2:r2,sub:sub,disc:disc,fin:fin,paid:paid,due:due,cost:cost,prof:prof};}
+function prepImg(inp,key){var f=inp.files&&inp.files[0],stEl=$(key==='before'?'stBefore':'stAfter');if(!f){photos[key]='';stEl.innerText='None';return;}var rd=new FileReader();rd.onerror=function(){photos[key]='';stEl.innerText='Skipped';};rd.onload=function(ev){var im=new Image();im.onerror=function(){photos[key]='';stEl.innerText='Skipped';};im.onload=function(){var max=900,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);photos[key]=c.toDataURL('image/jpeg',0.72);stEl.innerText='Ready (~'+Math.round(photos[key].length*0.75/1024)+'KB)';};im.src=ev.target.result;};rd.readAsDataURL(f);}
 function qrMatrix(txt){
   var raw=[];for(var i=0;i<txt.length;i++)raw.push(txt.charCodeAt(i)&255);
   var caps=[[1,21,19,7,[]],[2,25,34,10,[6,18]],[3,29,55,15,[6,22]],[4,33,80,20,[6,26]]],ch=null;
@@ -297,13 +326,18 @@ function qrMatrix(txt){
   mat[8][7]=(fb>>8)&1;mat[sz-7][8]=(fb>>8)&1;mat[8][8]=(fb>>7)&1;mat[8][sz-8]=(fb>>7)&1;mat[7][8]=(fb>>6)&1;mat[8][sz-7]=(fb>>6)&1;
   for(var i=0;i<6;i++){var bt=(fb>>(5-i))&1;mat[5-i][8]=bt;mat[8][sz-6+i]=bt;}return mat;
 }
-function makePng(d,res,b){
-  var c=$('invCanvas'),x=c.getContext('2d'),ac=brand.col||'#d4af37';
-  x.fillStyle='#0a0a0d';x.fillRect(0,0,760,1080);x.strokeStyle=ac;x.lineWidth=4;x.strokeRect(20,20,720,1040);x.strokeStyle='#2f2a1b';x.lineWidth=1.5;x.strokeRect(30,30,700,1020);
+function drawHeaderEmblem(x,ac,cb){
+  if(assets.logo){var im=new Image();im.onload=function(){var maxW=140,maxH=66,w=im.width,h=im.height,sc=Math.min(maxW/w,maxH/h);w=Math.round(w*sc);h=Math.round(h*sc);x.drawImage(im,380-Math.round(w/2),38+Math.round((66-h)/2),w,h);if(cb)cb();};im.onerror=function(){drawCoupe(x,ac);if(cb)cb();};im.src=assets.logo;return;}
+  drawCoupe(x,ac);if(cb)cb();
+}
+function drawCoupe(x,ac){
   x.fillStyle=ac;x.beginPath();x.moveTo(205,88);x.bezierCurveTo(255,56,328,34,418,34);x.bezierCurveTo(476,34,518,50,556,74);x.lineTo(536,81);x.bezierCurveTo(502,61,464,49,410,49);x.bezierCurveTo(338,49,276,68,230,92);x.closePath();x.fill();
   x.fillStyle='#f8e5a0';x.beginPath();x.moveTo(306,62);x.bezierCurveTo(354,47,418,47,466,64);x.lineTo(442,71);x.bezierCurveTo(402,60,354,60,318,71);x.closePath();x.fill();
   x.strokeStyle=ac;x.lineWidth=4;x.beginPath();x.moveTo(234,98);x.lineTo(526,98);x.stroke();
-  x.strokeStyle='#f8e5a0';x.lineWidth=1.5;x.beginPath();x.moveTo(286,106);x.lineTo(474,106);x.stroke();
+}
+function makePng(d,res,b){
+  var c=$('invCanvas'),x=c.getContext('2d'),ac=brand.col||'#d4af37';
+  x.fillStyle='#0a0a0d';x.fillRect(0,0,760,1140);x.strokeStyle=ac;x.lineWidth=4;x.strokeRect(20,20,720,1100);x.strokeStyle='#2f2a1b';x.lineWidth=1.5;x.strokeRect(30,30,700,1080);
   var nm=(brand.name||'DRIVE & SHINE').toUpperCase();x.font='900 42px system-ui,sans-serif';x.textAlign='center';
   if(nm==='DRIVE & SHINE'){x.fillStyle='#fff';x.fillText('DRIVE',272,152);x.fillStyle=ac;x.fillText('&',368,152);x.fillStyle='#fff';x.fillText('SHINE',468,152);}else{x.fillStyle=ac;x.fillText(nm,380,152);}
   x.fillStyle='#d8d8e4';x.font='700 15px system-ui,sans-serif';x.fillText((brand.sub||'CAR & BIKE DETAILING STUDIO').toUpperCase(),380,178);
@@ -316,40 +350,51 @@ function makePng(d,res,b){
   var py=y+40;function ln(l,v,col,sz){x.textAlign='left';x.fillStyle=col;x.font=sz;x.fillText(l,72,py);x.textAlign='right';x.fillText(v,688,py);py+=38;}
   ln('Subtotal',fmt(b.sub),'#cfcfd8','18px system-ui,sans-serif');ln('Discount','-'+fmt(b.disc),'#cfcfd8','18px system-ui,sans-serif');ln('GRAND TOTAL',fmt(res.fin),ac,'900 26px system-ui,sans-serif');ln('Paid ('+(d.paymentMode||'UPI')+')',fmt(res.paid),'#6ee7a8','bold 19px system-ui,sans-serif');
   if(res.due>0)ln('BALANCE DUE',fmt(res.due),'#fbbf24','bold 20px system-ui,sans-serif');
-  var sy=y+256;x.fillStyle=res.due===0?'#14532d':'#78350f';x.fillRect(230,sy-28,300,42);x.textAlign='center';x.fillStyle=res.due===0?'#86efac':'#fde68a';x.font='bold 20px system-ui,sans-serif';x.fillText(res.due===0?'STATUS: FULL PAID':'BALANCE DUE: '+fmt(res.due),380,sy);
-  if(cfg.upiId){
-    var payAmt=res.due>0?res.due:res.fin,qm=qrMatrix('upi://pay?pa='+encodeURIComponent(cfg.upiId)+'&pn='+encodeURIComponent((brand.name||'Studio').slice(0,18))+'&am='+payAmt+'&cu=INR');
-    if(qm){var qsz=qm.length,cs=Math.floor(132/qsz),qx=62,qy=sy+36;x.fillStyle='#fff';x.fillRect(qx-8,qy-8,qsz*cs+16,qsz*cs+16);x.fillStyle='#000';for(var r=0;r<qsz;r++)for(var cl=0;cl<qsz;cl++)if(qm[r][cl])x.fillRect(qx+cl*cs,qy+r*cs,cs,cs);x.textAlign='left';x.fillStyle=ac;x.font='bold 18px system-ui,sans-serif';x.fillText('SCAN TO PAY VIA UPI',226,qy+36);x.fillStyle='#fff';x.font='16px system-ui,sans-serif';x.fillText('UPI ID: '+cfg.upiId,226,qy+66);x.fillStyle='#9a9aa8';x.font='14px system-ui,sans-serif';x.fillText('GPay • PhonePe • Paytm • BHIM',226,qy+94);}
-    else{x.fillStyle=ac;x.font='600 17px system-ui,sans-serif';x.fillText('UPI Payment ID: '+cfg.upiId,380,sy+55);}
+  var sy=y+254;x.fillStyle=res.due===0?'#14532d':'#78350f';x.fillRect(230,sy-28,300,42);x.textAlign='center';x.fillStyle=res.due===0?'#86efac':'#fde68a';x.font='bold 20px system-ui,sans-serif';x.fillText(res.due===0?'STATUS: FULL PAID':'BALANCE DUE: '+fmt(res.due),380,sy);
+  var qy=sy+34,hasBank=brand.bkAcc&&brand.bkIfsc;
+  function finishPng(){x.textAlign='center';x.fillStyle='#a0a0ae';x.font='15px system-ui,sans-serif';x.fillText((brand.soc||'@driveandshine.studio')+'  •  Digital Verified Invoice',380,1065);x.fillText('Thank you for choosing '+(brand.name||'Drive & Shine')+'!',380,1092);lastPng=c.toDataURL('image/png');lastInvNo=res.invNo;var pv=$('pngPrev');pv.src=lastPng;pv.style.display='block';}
+  function drawPaymentZone(cb2){
+    var rx=226,ry=qy+28;
+    if(cfg.upiId||hasBank){
+      x.textAlign='left';x.fillStyle=ac;x.font='bold 16px system-ui,sans-serif';x.fillText('PAYMENT & BANK DETAILS',rx,ry);ry+=26;
+      if(cfg.upiId){x.fillStyle='#fff';x.font='600 15px system-ui,sans-serif';x.fillText('UPI ID: '+cfg.upiId,rx,ry);ry+=24;}
+      if(brand.bkHold){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('A/C Name: '+brand.bkHold,rx,ry);ry+=21;}
+      if(brand.bkName){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('Bank: '+brand.bkName,rx,ry);ry+=21;}
+      if(brand.bkAcc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('A/C No: '+brand.bkAcc,rx,ry);ry+=21;}
+      if(brand.bkIfsc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('IFSC: '+brand.bkIfsc,rx,ry);}
+    }
+    if(assets.qr){var qi=new Image();qi.onload=function(){x.fillStyle='#fff';x.fillRect(54,qy-4,148,148);x.drawImage(qi,60,qy+2,136,136);cb2();};qi.onerror=function(){cb2();};qi.src=assets.qr;return;}
+    if(cfg.upiId){var payAmt=res.due>0?res.due:res.fin,qm=qrMatrix('upi://pay?pa='+encodeURIComponent(cfg.upiId)+'&pn='+encodeURIComponent((brand.name||'Studio').slice(0,18))+'&am='+payAmt+'&cu=INR');if(qm){var qsz=qm.length,cs=Math.floor(132/qsz),qx=62;x.fillStyle='#fff';x.fillRect(qx-8,qy-6,qsz*cs+16,qsz*cs+16);x.fillStyle='#000';for(var r=0;r<qsz;r++)for(var cl=0;cl<qsz;cl++)if(qm[r][cl])x.fillRect(qx+cl*cs,qy+2+r*cs,cs,cs);}}
+    cb2();
   }
-  x.textAlign='center';x.fillStyle='#a0a0ae';x.font='15px system-ui,sans-serif';x.fillText((brand.soc||'@driveandshine.studio')+'  •  Digital Verified Invoice',380,1005);x.fillText('Thank you for choosing '+(brand.name||'Drive & Shine')+'!',380,1032);
-  lastPng=c.toDataURL('image/png');lastInvNo=res.invNo;var pv=$('pngPrev');pv.src=lastPng;pv.style.display='block';
+  drawHeaderEmblem(x,ac,function(){drawPaymentZone(finishPng);});
 }
-function buildWaText(d,invNo,dt,fin,paid,due){return '*'+(brand.name||'DRIVE & SHINE')+' — DIGITAL INVOICE*\n'+(brand.addr||'Balitikuri, Howrah | Ph: 6292070697')+'\n--------------------------------\nInvoice: '+invNo+'  |  Date: '+dt+'\nCustomer: '+d.name+'\n'+(brand.itemLbl||'Vehicle').split(' ')[0]+': '+d.vehicle+'\nService: '+d.pkg+'\n--------------------------------\n*Final Bill: '+fmt(fin)+'*\nPaid: '+fmt(paid)+(due>0?'\n*Balance Due: '+fmt(due)+'*':'')+(cfg.upiId?'\nUPI ID: '+cfg.upiId:'')+'\n--------------------------------'+(brand.soc?'\nInstagram: '+brand.soc:'')+(cfg.reviewUrl?'\nRate us on Google: '+cfg.reviewUrl:'')+'\nThank you for visiting '+(brand.name||'Drive & Shine')+'!';}
-function shareLogoBill(){if(!lastPng)return;fetch(lastPng).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],lastInvNo+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:lastInvNo+' Invoice',text:lastInv});throw new Error('fb');}).catch(function(){dlPng();window.open($('waLink').href,'_blank');});}
-function dlPng(){if(!lastPng)return;var a=document.createElement('a');a.href=lastPng;a.download=lastInvNo+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);toast('Logo PNG Bill saved!');}
-function reopenBill(idx){if(!dashData||!dashData.jobs||!dashData.jobs[idx])return;var j=dashData.jobs[idx],nm=j.cust.split(' (')[0],d={name:nm,phone:j.phone,vehicle:j.veh,pkg:j.pkg,addon:'None',paymentMode:'UPI'},res={invNo:j.inv,date:j.date,fin:j.bill,paid:j.paid,due:j.due},b={sub:j.bill,disc:0};lastInv=buildWaText(d,j.inv,j.date,j.bill,j.paid,j.due);$('waLink').href=(j.phone?('https://wa.me/91'+j.phone):'https://wa.me/')+'?text='+encodeURIComponent(lastInv);$('okMsg').innerText='Loaded '+j.inv+' ('+nm+') — Ready to share!';makePng(d,res,b);$('doneBox').style.display='block';go('bill');setTimeout(function(){$('doneBox').scrollIntoView({behavior:'smooth'});},120);}
+function bankTextBlock(){var lines=[];if(cfg.upiId)lines.push('UPI ID: '+cfg.upiId);if(brand.bkHold)lines.push('A/C Name: '+brand.bkHold);if(brand.bkName)lines.push('Bank: '+brand.bkName);if(brand.bkAcc)lines.push('A/C No: '+brand.bkAcc);if(brand.bkIfsc)lines.push('IFSC: '+brand.bkIfsc);return lines.length?('\n--- PAYMENT DETAILS ---\n'+lines.join('\n')):'';}
+function buildWaText(d,invNo,dt,fin,paid,due){return '*'+(brand.name||'DRIVE & SHINE')+' — DIGITAL INVOICE*\n'+(brand.addr||'Balitikuri, Howrah | Ph: 6292070697')+'\n--------------------------------\nInvoice: '+invNo+'  |  Date: '+dt+'\nCustomer: '+d.name+'\n'+(brand.itemLbl||'Vehicle').split(' ')[0]+': '+d.vehicle+'\nService: '+d.pkg+'\n--------------------------------\n*Final Bill: '+fmt(fin)+'*\nPaid: '+fmt(paid)+(due>0?'\n*Balance Due: '+fmt(due)+'*':'')+bankTextBlock()+'\n--------------------------------'+(brand.soc?'\nInstagram: '+brand.soc:'')+(cfg.reviewUrl?'\nRate us on Google: '+cfg.reviewUrl:'')+'\nThank you for visiting '+(brand.name||'Drive & Shine')+'!';}
+function openPayModal(){
+  $('pmTitle').innerText=(brand.name||'DRIVE & SHINE').toUpperCase()+' — PAYMENT';$('pmSub').innerText=(brand.addr||'Balitikuri, Howrah').split('|')[0].trim();var qa=$('pmQrArea');qa.innerHTML='';
+  if(assets.qr){qa.innerHTML='<img src="'+assets.qr+'" style="width:190px;height:190px;object-fit:contain;display:block" alt="Payment QR">';}
+  else if(cfg.upiId){var qm=qrMatrix('upi://pay?pa='+encodeURIComponent(cfg.upiId)+'&pn='+encodeURIComponent((brand.name||'Studio').slice(0,18))+'&cu=INR');if(qm){var cv=document.createElement('canvas'),sz=qm.length,cs=Math.floor(180/sz);cv.width=sz*cs;cv.height=sz*cs;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#000';for(var r=0;r<sz;r++)for(var c=0;c<sz;c++)if(qm[r][c])cx.fillRect(c*cs,r*cs,cs,cs);qa.appendChild(cv);}}
+  else{qa.innerHTML='<div style="color:#111;font-size:12px;font-weight:700;padding:20px">Studio tab me UPI ID ya QR upload karein</div>';}
+  var det=[];if(cfg.upiId)det.push('<b>UPI ID:</b> '+esc(cfg.upiId));if(brand.bkHold)det.push('<b>A/C Holder:</b> '+esc(brand.bkHold));if(brand.bkName)det.push('<b>Bank:</b> '+esc(brand.bkName));if(brand.bkAcc)det.push('<b>Account No:</b> '+esc(brand.bkAcc));if(brand.bkIfsc)det.push('<b>IFSC Code:</b> '+esc(brand.bkIfsc));
+  $('pmDetails').innerHTML=det.length?det.join('<br>'):'Studio tab me UPI / Bank Details save karein.';$('payModal').style.display='flex';
+}
+function sharePayDetails(){var txt='*'+(brand.name||'DRIVE & SHINE')+' — PAYMENT DETAILS*'+bankTextBlock();if(assets.qr){fetch(assets.qr).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'Payment-QR.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:'Payment QR',text:txt});throw new Error('fb');}).catch(function(){window.open(waDirectUrl('',txt),'_blank');});}else{window.open(waDirectUrl('',txt),'_blank');}}
+function shareLogoBill(){if(!lastPng)return;fetch(lastPng).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],lastInvNo+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:lastInvNo+' Invoice',text:lastInv});throw new Error('fb');}).catch(function(){dlPng();window.open($('waDirect').href,'_blank');});}
+function dlPng(){if(!lastPng)return;var a=document.createElement('a');a.href=lastPng;a.download=lastInvNo+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);if(navigator.clipboard)navigator.clipboard.writeText(lastInv).catch(function(){});toast('Logo PNG saved & Bill Text copied!');}
+function reopenBill(idx){if(!dashData||!dashData.jobs||!dashData.jobs[idx])return;var j=dashData.jobs[idx],nm=j.cust.split(' (')[0],d={name:nm,phone:j.phone,vehicle:j.veh,pkg:j.pkg,addon:'None',paymentMode:'UPI'},res={invNo:j.inv,date:j.date,fin:j.bill,paid:j.paid,due:j.due},b={sub:j.bill,disc:0};lastInv=buildWaText(d,j.inv,j.date,j.bill,j.paid,j.due);$('waDirect').href=waDirectUrl(j.phone,lastInv);$('waDirect').innerText=cleanPhone(j.phone)?('1. Direct Chat: '+nm+' ('+cleanPhone(j.phone)+')'):'1. Open WhatsApp (Select Contact)';$('okMsg').innerText='Loaded '+j.inv+' ('+nm+') — Ready to share!';makePng(d,res,b);$('doneBox').style.display='block';go('bill');setTimeout(function(){$('doneBox').scrollIntoView({behavior:'smooth'});},120);}
 function setFilter(f){jobFilter=f;['all','due','lab'].forEach(function(k){$('f-'+k).className='chip'+(k===f?' on':'');});renderJobs();}
-function txCardHtml(j,idx){
-  var nm=j.cust.split(' (')[0],wa=j.phone?('https://wa.me/91'+j.phone):'https://wa.me/',dm='Namaste '+nm+' ji, '+(brand.name||'Drive & Shine')+' se reminder: aapke '+j.veh+' ('+j.inv+') ka balance '+fmt(j.due)+' pending hai.'+(cfg.upiId?' UPI: '+cfg.upiId:''),rm='Namaste '+nm+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya. Aapka '+j.veh+' kaisa laga?'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'')+(brand.soc?' Follow: '+brand.soc:''),stBdg=j.due>0?'<span class="bdg b-due">DUE '+fmt(j.due)+'</span>':'<span class="bdg b-paid">PAID</span>';
-  return '<div class="tx"><div class="txh"><span>'+esc(j.inv)+' • '+esc(nm)+'</span><span>'+stBdg+' <b style="color:var(--ac);margin-left:4px">'+fmt(j.bill)+'</b></span></div><div class="sub">'+esc(j.date)+' • '+esc(j.veh)+' • '+esc(j.pkg)+'</div><div class="sub">Paid: '+fmt(j.paid)+' ('+esc(j.recBy)+') | Labour: '+esc(j.labPaid)+'</div><div class="acts"><button type="button" class="abtn" style="background:#262632;color:var(--ac)" onclick="reopenBill('+idx+')">Logo Bill</button>'+(j.due>0?'<button type="button" class="abtn b-paid" onclick="actJob('+j.row+',\'CLEAR_DUE\')">Clear Due</button><a class="abtn b-due" target="_blank" href="'+wa+'?text='+encodeURIComponent(dm)+'">Due WA</a>':'')+(j.labPaid!=='Paid'&&j.labCost>0?'<button type="button" class="abtn b-lab" onclick="actJob('+j.row+',\'PAY_LABOUR\')">Pay Labour '+fmt(j.labCost)+'</button>':'')+'<a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+wa+'?text='+encodeURIComponent(rm)+'">Review WA</a></div></div>';
-}
+function txCardHtml(j,idx){var nm=j.cust.split(' (')[0],dm='Namaste '+nm+' ji, '+(brand.name||'Drive & Shine')+' se reminder: aapke '+j.veh+' ('+j.inv+') ka balance '+fmt(j.due)+' pending hai.'+bankTextBlock(),rm='Namaste '+nm+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya. Aapka '+j.veh+' kaisa laga?'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'')+(brand.soc?' Follow: '+brand.soc:''),stBdg=j.due>0?'<span class="bdg b-due">DUE '+fmt(j.due)+'</span>':'<span class="bdg b-paid">PAID</span>';return '<div class="tx"><div class="txh"><span>'+esc(j.inv)+' • '+esc(nm)+'</span><span>'+stBdg+' <b style="color:var(--ac);margin-left:4px">'+fmt(j.bill)+'</b></span></div><div class="sub">'+esc(j.date)+' • '+esc(j.veh)+' • '+esc(j.pkg)+'</div><div class="sub">Paid: '+fmt(j.paid)+' ('+esc(j.recBy)+') | Labour: '+esc(j.labPaid)+'</div><div class="acts"><button type="button" class="abtn" style="background:#262632;color:var(--ac)" onclick="reopenBill('+idx+')">Logo Bill</button>'+(j.due>0?'<button type="button" class="abtn b-paid" onclick="actJob('+j.row+',\'CLEAR_DUE\')">Clear Due</button><a class="abtn b-due" target="_blank" href="'+waDirectUrl(j.phone,dm)+'">Due WA</a>':'')+(j.labPaid!=='Paid'&&j.labCost>0?'<button type="button" class="abtn b-lab" onclick="actJob('+j.row+',\'PAY_LABOUR\')">Pay Labour '+fmt(j.labCost)+'</button>':'')+'<a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(j.phone,rm)+'">Review WA</a></div></div>';}
 function renderJobs(){var jl=$('jobList');if(!dashData||!dashData.jobs)return;var q=($('jSearch').value||'').toLowerCase().trim(),out=[];dashData.jobs.forEach(function(j,idx){if(jobFilter==='due'&&!(j.due>0))return;if(jobFilter==='lab'&&!(j.labPaid!=='Paid'&&j.labCost>0))return;if(q&&(j.inv+' '+j.cust+' '+j.veh+' '+j.pkg).toLowerCase().indexOf(q)===-1)return;out.push(txCardHtml(j,idx));});jl.innerHTML=out.length?out.join(''):'<div class="sub">Koi matching bill nahi mila.</div>';}
-function renderParties(){var pl=$('partyList');if(!dashData||!dashData.jobs)return;var q=($('pSearch').value||'').toLowerCase().trim(),keys=Object.keys(partyMap);$('pCnt').innerText=keys.length+' Parties';var out=keys.filter(function(k){var p=partyMap[k];return !q||(p.name+' '+p.phone+' '+p.veh).toLowerCase().indexOf(q)>-1;}).map(function(k){var p=partyMap[k],wa=p.phone?('https://wa.me/91'+p.phone):'https://wa.me/',rm='Namaste '+p.name+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya.'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'');return '<div class="tx"><div class="txh"><span>'+esc(p.name)+(p.phone?' ('+esc(p.phone)+')':'')+'</span><span style="color:var(--ac)">'+fmt(p.spent)+'</span></div><div class="sub">'+esc(p.veh)+' • '+p.visits+' Visit(s) • Due: <b style="color:'+(p.due>0?'#fbbf24':'#6ee7a8')+'">'+fmt(p.due)+'</b></div><div class="acts"><button type="button" class="abtn" style="background:var(--ac);color:#111" onclick="billParty(\''+esc(k)+'\')">+ New Bill</button><a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+wa+'?text='+encodeURIComponent(rm)+'">Review WA</a></div></div>';});pl.innerHTML=out.length?out.join(''):'<div class="sub">Abhi koi party record nahi hai.</div>';}
-function billParty(k){var p=partyMap[k];if(!p)return;$('name').value=p.name;$('phone').value=p.phone;$('vehicle').value=p.veh;go('bill');}
-function renderDash(d){
-  if(!d||!d.sum)return;dashData=d;var s=d.sum;$('hDue').innerText=fmt(s.dues);$('hLab').innerText=fmt(s.labDue);$('hCol').innerText=fmt(s.collected);$('hProf').innerText=brand.split==='0'?fmt(s.profit):(fmt(s.profit)+' ('+fmt(Math.round(s.profit/2))+')');$('hSplit').innerText=fmt(s.cashbox)+' / '+fmt(s.sahil)+' / '+fmt(s.partner);$('hExp').innerText=fmt(s.expToday);
-  partyMap={};var dl=$('partyDL');dl.innerHTML='';d.jobs.forEach(function(j){var nm=j.cust.split(' (')[0],key=(j.phone||nm).toLowerCase();if(!partyMap[key])partyMap[key]={name:nm,phone:j.phone,veh:j.veh,visits:0,spent:0,due:0};partyMap[key].visits++;partyMap[key].spent+=j.bill;partyMap[key].due+=j.due;if(j.veh)partyMap[key].veh=j.veh;});
-  Object.keys(partyMap).forEach(function(k){var o=document.createElement('option');o.value=partyMap[k].name;dl.appendChild(o);});
-  $('homeTx').innerHTML=d.jobs.length?d.jobs.slice(0,4).map(function(j,i){return txCardHtml(j,i);}).join(''):'<div class="sub">Abhi koi invoice nahi hai — "+ Sale" dabakar pehla bill banao.</div>';
-  renderJobs();renderParties();var el=$('expList');el.innerHTML=!d.exps.length?'<div class="sub">Abhi koi expense nahi.</div>':d.exps.map(function(e){return '<div class="tx"><div class="txh"><span>'+esc(e.cat)+' — '+esc(e.desc)+'</span><span style="color:#93c5fd">'+fmt(e.amt)+'</span></div><div class="sub">'+esc(e.date)+' • '+esc(e.by)+' • '+esc(e.st)+'</div></div>';}).join('');
-}
-function applyInit(res){var cp=$('connPill');if(res&&res.settings){cfg=res.settings;if(cfg.brand){brand=Object.assign({},PRESETS.auto,cfg.brand);localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyBrand();}$('sGas').value=getGasUrl();$('sUpi').value=cfg.upiId||'';$('sRev').value=cfg.reviewUrl||'';$('sEmail').value=cfg.reportEmail||'';$('sUrl').value=cfg.sheetUrl||'';$('trigBtn').innerText=cfg.autoReport?'Auto Report: ON':'9:30 PM Auto Report';}if(res&&res.connected){$('apiBox').style.display='none';cp.className='pill ok';cp.innerText='Live • Connected';if(res.packages&&res.packages.length>0){var m={};DEFAULTS.forEach(function(it){m[it.n]=it;});res.packages.forEach(function(it){m[it.n]=it;});buildMenu(Object.keys(m).map(function(k){return m[k];}));}if(res.dash)renderDash(res.dash);}else{cp.className='pill err';cp.innerText='Setup Needed';$('apiBox').style.display='block';}}
-function boot(){applyBrand();buildMenu(DEFAULTS);syncPreWash();var r=(location.hash||'').replace('#/','');if($('rt-'+r))go(r);var u=getGasUrl();$('sGas').value=u;if(!u){$('connPill').className='pill err';$('connPill').innerText='Paste URL';$('apiBox').style.display='block';return;}apiCall('init').then(applyInit).catch(function(e){$('connPill').className='pill err';$('connPill').innerText='Offline';$('apiBox').style.display='block';toast(e.message);});}
+function renderParties(){var pl=$('partyList');if(!dashData||!dashData.jobs)return;var q=($('pSearch').value||'').toLowerCase().trim();partyKeys=Object.keys(partyMap);$('pCnt').innerText=partyKeys.length+' Parties';var out=[];partyKeys.forEach(function(k,idx){var p=partyMap[k];if(q&&(p.name+' '+p.phone+' '+p.veh).toLowerCase().indexOf(q)===-1)return;var rm='Namaste '+p.name+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya.'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'');out.push('<div class="tx"><div class="txh"><span>'+esc(p.name)+(p.phone?' ('+esc(p.phone)+')':'')+'</span><span style="color:var(--ac)">'+fmt(p.spent)+'</span></div><div class="sub">'+esc(p.veh)+' • '+p.visits+' Visit(s) • Due: <b style="color:'+(p.due>0?'#fbbf24':'#6ee7a8')+'">'+fmt(p.due)+'</b></div><div class="acts"><button type="button" class="abtn" style="background:var(--ac);color:#111" onclick="billPartyIdx('+idx+')">+ New Bill</button><a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(p.phone,rm)+'">Review WA</a></div></div>');});pl.innerHTML=out.length?out.join(''):'<div class="sub">Abhi koi party record nahi hai.</div>';}
+function billPartyIdx(idx){var p=partyMap[partyKeys[idx]];if(!p)return;$('name').value=p.name;$('phone').value=p.phone;$('vehicle').value=p.veh;go('bill');}
+function renderDash(d){if(!d||!d.sum)return;dashData=d;try{localStorage.setItem('DS_DASH_CACHE',JSON.stringify(d));}catch(e){}var s=d.sum;$('hDue').innerText=fmt(s.dues);$('hLab').innerText=fmt(s.labDue);$('hCol').innerText=fmt(s.collected);$('hProf').innerText=brand.split==='0'?fmt(s.profit):(fmt(s.profit)+' ('+fmt(Math.round(s.profit/2))+')');$('hSplit').innerText=fmt(s.cashbox)+' / '+fmt(s.sahil)+' / '+fmt(s.partner);$('hExp').innerText=fmt(s.expToday);partyMap={};var dl=$('partyDL');dl.innerHTML='';d.jobs.forEach(function(j){var nm=j.cust.split(' (')[0],key=(j.phone||nm).toLowerCase();if(!partyMap[key])partyMap[key]={name:nm,phone:j.phone,veh:j.veh,visits:0,spent:0,due:0};partyMap[key].visits++;partyMap[key].spent+=j.bill;partyMap[key].due+=j.due;if(j.veh)partyMap[key].veh=j.veh;});Object.keys(partyMap).forEach(function(k){var o=document.createElement('option');o.value=partyMap[k].name;dl.appendChild(o);});$('homeTx').innerHTML=d.jobs.length?d.jobs.slice(0,4).map(function(j,i){return txCardHtml(j,i);}).join(''):'<div class="sub">Abhi koi invoice nahi hai — "+ Sale" dabakar pehla bill banao.</div>';renderJobs();renderParties();var el=$('expList');el.innerHTML=!d.exps.length?'<div class="sub">Abhi koi expense nahi.</div>':d.exps.map(function(e){return '<div class="tx"><div class="txh"><span>'+esc(e.cat)+' — '+esc(e.desc)+'</span><span style="color:#93c5fd">'+fmt(e.amt)+'</span></div><div class="sub">'+esc(e.date)+' • '+esc(e.by)+' • '+esc(e.st)+'</div></div>';}).join('');}
+function applyInit(res){var cp=$('connPill');if(res&&res.settings){cfg=res.settings;if(cfg.brand){brand=Object.assign({},brand,cfg.brand);localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyBrand();}$('sGas').value=getGasUrl();$('sUpi').value=cfg.upiId||'';$('sRev').value=cfg.reviewUrl||'';$('sEmail').value=cfg.reportEmail||'';$('sUrl').value=cfg.sheetUrl||'';$('trigBtn').innerText=cfg.autoReport?'Auto Report: ON':'9:30 PM Auto Report';}if(res&&res.connected){$('apiBox').style.display='none';cp.className='pill ok';cp.innerText='Live • Connected';if(res.packages&&res.packages.length>0){var m={};DEFAULTS.forEach(function(it){m[it.n]=it;});res.packages.forEach(function(it){m[it.n]=it;});var merged=Object.keys(m).map(function(k){return m[k];});try{localStorage.setItem('DS_PKGS_CACHE',JSON.stringify(merged));}catch(e){}buildMenu(merged);}if(res.dash)renderDash(res.dash);}else{cp.className='pill err';cp.innerText='Setup Needed';$('apiBox').style.display='block';}}
+function boot(){checkHashCfg();loadAssets();applyBrand();var cachedPkgs=DEFAULTS;try{var cp=JSON.parse(localStorage.getItem('DS_PKGS_CACHE')||'null');if(cp&&cp.length)cachedPkgs=cp;}catch(e){}buildMenu(cachedPkgs);syncPreWash();try{var cd=JSON.parse(localStorage.getItem('DS_DASH_CACHE')||'null');if(cd)renderDash(cd);}catch(e){}var r=(location.hash||'').replace('#/','');if($('rt-'+r))go(r);var u=getGasUrl();$('sGas').value=u;if(!u){$('connPill').className='pill err';$('connPill').innerText='Paste URL';$('apiBox').style.display='block';return;}apiCall('init').then(applyInit).catch(function(e){$('connPill').className='pill err';$('connPill').innerText='Offline Mode';$('apiBox').style.display='block';});}
 function saveGasUrl(){var u=$('gasIn').value.trim();if(!u||u.indexOf('http')!==0){toast('Valid Apps Script URL daalo');return;}localStorage.setItem('DS_GAS_URL',u);$('sGas').value=u;$('connPill').innerText='Connecting...';boot();}
 function refreshDash(){toast('Syncing...');apiCall('dash').then(function(r){if(r.dash)renderDash(r.dash);toast('Synced!');}).catch(function(e){toast(e.message);});}
 function actJob(row,op){toast('Updating...');apiCall('updateJob',{row:row,op:op}).then(function(r){if(r.dash)renderDash(r.dash);toast('Updated!');}).catch(function(e){toast(e.message);});}
-function saveCfg(){var gu=$('sGas').value.trim();if(gu)localStorage.setItem('DS_GAS_URL',gu);var nb={name:$('bName').value.trim()||'DRIVE & SHINE',sub:$('bSub').value.trim(),addr:$('bAddr').value.trim(),logo:$('bLogo').value,col:$('bCol').value,itemLbl:$('bItemLbl').value.trim()||'Vehicle Model / Reg No.',split:$('bSplit').value,soc:$('bSoc').value.trim()};brand=nb;localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyBrand();apiCall('saveSettings',{upiId:$('sUpi').value,reviewUrl:$('sRev').value,reportEmail:$('sEmail').value,sheetUrl:$('sUrl').value,brand:nb}).then(function(r){applyInit(r);toast('Settings Saved!');}).catch(function(e){toast(e.message);});}
+function saveCfg(){var gu=$('sGas').value.trim();if(gu)localStorage.setItem('DS_GAS_URL',gu);var nb={name:$('bName').value.trim()||'DRIVE & SHINE',sub:$('bSub').value.trim(),addr:$('bAddr').value.trim(),logo:$('bLogo').value,col:$('bCol').value,itemLbl:$('bItemLbl').value.trim()||'Vehicle Model / Reg No.',split:$('bSplit').value,soc:$('bSoc').value.trim(),pin:$('bPin').value.trim()||brand.pin||'2060',locked:brand.locked||'0',bkHold:$('bkHold').value.trim(),bkName:$('bkName').value.trim(),bkAcc:$('bkAcc').value.trim(),bkIfsc:$('bkIfsc').value.trim()};brand=nb;localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyBrand();apiCall('saveSettings',{upiId:$('sUpi').value,reviewUrl:$('sRev').value,reportEmail:$('sEmail').value,sheetUrl:$('sUrl').value,brand:nb}).then(function(r){applyInit(r);toast('All Settings Saved!');}).catch(function(e){toast('Saved locally ('+e.message+')');});}
 function toggleTrig(){apiCall('toggleReport',{enable:!cfg.autoReport}).then(function(r){cfg.autoReport=r.autoReport;$('trigBtn').innerText=cfg.autoReport?'Auto Report: ON':'9:30 PM Auto Report';toast(cfg.autoReport?'9:30 PM Auto Report ON!':'Auto Report OFF');}).catch(function(e){toast(e.message);});}
 function testEmail(){toast('Sending email...');apiCall('sendReport').then(function(r){toast('Report sent to '+r.sentTo);}).catch(function(e){toast(e.message);});}
 function saveMenuPkg(){var p={n:$('mName').value.trim(),r:Number($('mRate').value)||0,pw:Number($('mPw').value)||0,ch:Number($('mCh').value)||0,mt:Number($('mMt').value)||0,lb:Number($('mLb').value)||0};if(!p.n||p.r<=0){toast('Service name aur rate daalo');return;}apiCall('upsertPkg',p).then(function(){pkgMap[p.n]=p;buildMenu(Object.keys(pkgMap).map(function(k){return pkgMap[k];}));$('pkg').value=p.n;onPkgChange();toast('Menu me save ho gaya!');}).catch(function(e){toast(e.message);});}
@@ -358,9 +403,14 @@ $('pkg').addEventListener('change',onPkgChange);$('addon').addEventListener('cha
 document.querySelectorAll('.num').forEach(function(el){el.addEventListener('focus',function(){if(this.value==='0')this.value='';});el.addEventListener('blur',function(){if(this.value==='')this.value='0';calc();});el.addEventListener('input',calc);el.addEventListener('change',calc);});
 $('jobForm').addEventListener('submit',function(e){
   e.preventDefault();var b=calc();if(b.sub<=0){toast('Rate 0 se zyada daalo');return;}var btn=$('saveBtn');btn.disabled=true;btn.innerText='Saving Invoice...';
-  var cn=$('customSvc').value.trim(),sp=$('pkg').value,addonVal=$('addon').value,finalPkg=cn?cn:(sp==='CUSTOM'?'Custom Service':sp);
-  var d={name:$('name').value.trim(),phone:$('phone').value.replace(/\D/g,'').slice(-10),vehicle:$('vehicle').value.trim(),pkg:finalPkg,addon:addonVal,preWash:$('preWash').value,subTotal:b.sub,discount:b.disc,amtPaid:b.paid,pwCost:Number($('pwCost').value)||0,chemCost:Number($('chemCost').value)||0,maintCost:Number($('maintCost').value)||0,labCost:Number($('labCost').value)||0,extraExpense:Number($('extraExpense').value)||0,paymentMode:$('paymentMode').value,paymentStatus:$('paymentStatus').value,receivedBy:$('receivedBy').value,labourPaid:$('labourPaid').value,leadSource:$('leadSource').value,notes:$('notes').value.trim(),photoBefore:photos.before,photoAfter:photos.after};
-  apiCall('saveJob',d).then(function(res){if(!res.ok)throw new Error(res.error||'Save failed');lastInv=buildWaText(d,res.invNo,res.date,res.fin,res.paid,res.due);$('waLink').href=(d.phone.length===10?('https://wa.me/91'+d.phone):'https://wa.me/')+'?text='+encodeURIComponent(lastInv);$('okMsg').innerText=res.invNo+' saved! Bill: '+fmt(res.fin)+' | Paid: '+fmt(res.paid)+(res.due>0?' | Due: '+fmt(res.due):'');makePng(d,res,b);if(res.dash)renderDash(res.dash);$('doneBox').style.display='block';btn.disabled=false;btn.innerText='Save & Generate Branded Bill';toast('Invoice '+res.invNo+' Ready!');}).catch(function(err){toast('Error: '+err.message);btn.disabled=false;btn.innerText='Save & Generate Branded Bill';});
+  var cn=$('customSvc').value.trim(),sp=$('pkg').value,addonVal=$('addon').value,finalPkg=cn?cn:(sp==='CUSTOM'?'Custom Service':sp),phClean=cleanPhone($('phone').value);
+  var d={name:$('name').value.trim(),phone:phClean,vehicle:$('vehicle').value.trim(),pkg:finalPkg,addon:addonVal,preWash:$('preWash').value,subTotal:b.sub,discount:b.disc,amtPaid:b.paid,pwCost:Number($('pwCost').value)||0,chemCost:Number($('chemCost').value)||0,maintCost:Number($('maintCost').value)||0,labCost:Number($('labCost').value)||0,extraExpense:Number($('extraExpense').value)||0,paymentMode:$('paymentMode').value,paymentStatus:$('paymentStatus').value,receivedBy:$('receivedBy').value,labourPaid:$('labourPaid').value,leadSource:$('leadSource').value,notes:$('notes').value.trim(),photoBefore:photos.before,photoAfter:photos.after};
+  apiCall('saveJob',d).then(function(res){
+    if(!res.ok)throw new Error(res.error||'Save failed');lastInv=buildWaText(d,res.invNo,res.date,res.fin,res.paid,res.due);
+    $('waDirect').href=waDirectUrl(phClean,lastInv);$('waDirect').innerText=phClean?('1. Direct Chat: '+d.name+' ('+phClean+')'):'1. Open WhatsApp (Select Contact)';
+    $('okMsg').innerText=res.invNo+' saved! Bill: '+fmt(res.fin)+' | Paid: '+fmt(res.paid)+(res.due>0?' | Due: '+fmt(res.due):'');
+    makePng(d,res,b);if(res.dash)renderDash(res.dash);$('doneBox').style.display='block';btn.disabled=false;btn.innerText='Save & Generate Branded Bill';toast('Invoice '+res.invNo+' Ready!');
+  }).catch(function(err){toast('Error: '+err.message);btn.disabled=false;btn.innerText='Save & Generate Branded Bill';});
 });
 $('expForm').addEventListener('submit',function(e){e.preventDefault();var amt=Number($('eAmt').value)||0;if(amt<=0){toast('Amount 0 se zyada daalo');return;}var btn=$('expBtn');btn.disabled=true;btn.innerText='Saving...';apiCall('addExpense',{cat:$('eCat').value,desc:$('eDesc').value.trim(),amt:amt,by:$('eBy').value,st:$('eSt').value,notes:$('eNotes').value.trim()}).then(function(r){if(!r.ok)throw new Error(r.error||'Failed');$('expForm').reset();if(r.dash)renderDash(r.dash);btn.disabled=false;btn.innerText='Save Expense';toast('Expense Saved!');}).catch(function(err){toast(err.message);btn.disabled=false;btn.innerText='Save Expense';});});
 function resetForm(){$('jobForm').reset();photos={before:'',after:''};$('stBefore').innerText='None';$('stAfter').innerText='None';$('doneBox').style.display='none';$('pngPrev').style.display='none';onPayStatus();syncPreWash();}
