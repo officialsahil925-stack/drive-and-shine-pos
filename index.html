@@ -10,24 +10,26 @@
 <style>
 :root{--ac:#d4af37;--ac2:#f5d77f;--bg:#07070a;--surf:#111116;--card:#17171f;--inp:#0c0c11;--bd:#272733;--txt:#f5f5f7;--mut:#9696a6}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:0 0 78px;background:var(--bg);color:var(--txt)}
+body{margin:0;padding:0 0 80px;background:var(--bg);color:var(--txt)}
 .wrap{max-width:480px;margin:0 auto;padding:10px}
 .hdr{position:sticky;top:0;z-index:30;background:rgba(9,9,13,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd);padding:9px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{display:flex;align-items:center;gap:9px;cursor:pointer;min-width:0}
-.lbox{background:linear-gradient(145deg,#19160f,#0b0b0e);border:1px solid #4d411c;border-radius:11px;padding:4px 7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;min-width:44px;min-height:36px}
-.lbox img{max-height:30px;max-width:56px;object-fit:contain;border-radius:4px}
+.lbox{background:linear-gradient(145deg,#1b170e,#0b0b0e);border:1px solid #4d411c;border-radius:11px;padding:4px 7px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden;min-width:48px;min-height:38px}
+.lbox img{max-height:32px;max-width:64px;object-fit:contain;border-radius:4px}
 h1{margin:0;font-size:15px;font-weight:900;letter-spacing:.5px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ac{color:var(--ac)}
 .sub{font-size:10px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pill{font-size:10px;padding:4px 8px;border-radius:20px;font-weight:700;background:#1e1e28;color:#d0d0dc;border:1px solid var(--bd);white-space:nowrap;cursor:pointer}
 .pill.ok{background:#0d2818;color:#6ee7a8;border-color:#1e7541}.pill.err{background:#2d1317;color:#fca5a5;border-color:#991b1b}
-.route{display:none}.route.act{display:block}
+.route{display:none}.route.act{display:block;animation:fadeIn .14s ease}
+@keyframes fadeIn{from{opacity:.5;transform:translateY(3px)}to{opacity:1;transform:none}}
 .box{background:var(--surf);border:1px solid var(--bd);border-radius:14px;padding:12px;margin-bottom:10px}
 .btitle{font-size:11px;font-weight:800;color:var(--ac);letter-spacing:.5px;text-transform:uppercase;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;gap:6px}
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
 .kpi{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px}
 .kpi span{font-size:10px;color:var(--mut);display:block;font-weight:600}.kpi b{font-size:15px;color:#fff;display:block;margin-top:3px;font-weight:800}
 .kpi.gold b{color:var(--ac)}.kpi.grn b{color:#6ee7a8}.kpi.amb b{color:#fbbf24}.kpi.red b{color:#fca5a5}
-.qact{background:var(--card);border:1px solid #2e2e3c;border-radius:12px;padding:10px 5px;text-align:center;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.qact{background:var(--card);border:1px solid #2e2e3c;border-radius:12px;padding:11px 5px;text-align:center;color:#fff;font-size:11px;font-weight:700;cursor:pointer}
+.qact:active{border-color:var(--ac);transform:scale(.98)}
 .qact b{display:block;font-size:15px;color:var(--ac);margin-bottom:2px}
 label{display:block;font-size:11px;color:#c8c8d6;margin:7px 0 3px;font-weight:600}
 input,select{width:100%;padding:10px;border-radius:9px;border:1px solid #2f2f3d;background:var(--inp);color:#fff;font-size:14px}
@@ -46,39 +48,45 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
 .btn-wa{background:#25D366;color:#061a0d;margin-top:7px;font-size:14px}
 .btn-b{background:#2563eb;color:#fff;margin-top:7px;padding:10px}.btn-d{background:#21212b;color:#fff;margin-top:7px;padding:10px}
 .smb{width:auto;padding:6px 10px;font-size:11px;border-radius:8px;background:#20202a;color:var(--ac);border:1px solid #4a3f1d;font-weight:700}
-.tx{background:var(--card);border:1px solid var(--bd);border-radius:11px;padding:10px;margin-bottom:8px;font-size:12px}
+.tx{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:11px;margin-bottom:8px;font-size:12px}
 .txh{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:#fff;gap:6px}
 .bdg{font-size:10px;padding:2px 7px;border-radius:6px;font-weight:800}
 .b-paid{background:#14532d;color:#86efac}.b-due{background:#78350f;color:#fde68a}.b-lab{background:#1e3a8a;color:#bfdbfe}
-.acts{display:flex;gap:6px;margin-top:7px;flex-wrap:wrap}
-.abtn{width:auto;padding:6px 9px;font-size:11px;border-radius:7px;font-weight:700;text-decoration:none;display:inline-block}
+.acts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.abtn{width:100%;padding:7px 4px;font-size:11px;border-radius:8px;font-weight:700;text-decoration:none;text-align:center;display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;z-index:40;background:rgba(11,11,15,.98);border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(5,1fr);max-width:480px;margin:0 auto;padding:5px 2px}
 .nb{background:none;border:none;color:var(--mut);padding:5px 2px;font-size:10px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
 .nb.act{color:var(--ac)}.nb svg{width:19px;height:19px}
 #doneBox{display:none;margin-top:12px;padding:12px;border-radius:12px;background:#0f2317;border:1px solid #25D366}
 #pngPrev{width:100%;border-radius:10px;margin-top:10px;border:1px solid #3a3a46;display:none}
-.prev-th{max-height:54px;border-radius:6px;border:1px solid #3a3a48;margin-top:5px;display:none}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.84);z-index:80;padding:16px;align-items:center;justify-content:center}
+.prev-th{max-height:64px;border-radius:8px;border:1px solid #3a3a48;margin-top:6px;display:none}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:80;padding:16px;align-items:center;justify-content:center}
 .mcard{background:#14141b;border:1px solid var(--ac);border-radius:16px;padding:16px;max-width:400px;width:100%;text-align:center}
-#toast{position:fixed;bottom:74px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:99;white-space:nowrap}
+#toast{position:fixed;bottom:76px;left:50%;transform:translateX(-50%);background:var(--ac);color:#111;padding:9px 16px;border-radius:20px;font-size:12px;font-weight:800;display:none;z-index:99;white-space:nowrap}
 </style>
 </head>
 <body>
 <div id="toast"></div>
+
 <div id="payModal" class="modal" onclick="closePayModal(event)">
   <div class="mcard">
-    <div style="font-size:14px;font-weight:900;color:var(--ac);letter-spacing:.5px" id="pmTitle">DRIVE &amp; SHINE — SCAN TO PAY</div>
-    <div id="pmSub" class="sub" style="margin-bottom:10px">Instant UPI / Bank Transfer</div>
-    <div id="pmQrArea" style="background:#fff;padding:10px;border-radius:12px;display:inline-block;margin:4px auto"></div>
-    <div id="pmDetails" style="text-align:left;background:#0c0c10;border:1px solid #2c2c38;border-radius:10px;padding:10px;margin-top:10px;font-size:12px;line-height:1.5"></div>
-    <button type="button" class="btn-wa" onclick="sharePayDetails()">Share QR &amp; Bank Details on WhatsApp</button>
+    <div style="font-size:14px;font-weight:900;color:var(--ac);letter-spacing:.5px" id="pmTitle">DRIVE &amp; SHINE — PAYMENT</div>
+    <div id="pmSub" class="sub" style="margin-bottom:10px">Official UPI &amp; Bank Transfer</div>
+    <div id="pmQrArea" style="display:none;background:#fff;padding:10px;border-radius:12px;margin:4px auto;width:fit-content"></div>
+    <div id="pmDetails" style="text-align:left;background:#0c0c10;border:1px solid #2c2c38;border-radius:10px;padding:11px;margin-top:8px;font-size:12px;line-height:1.6"></div>
+    <div class="g2" style="margin-top:9px">
+      <button type="button" class="btn-wa" style="margin:0" onclick="sharePayDetails()">Share on WhatsApp</button>
+      <button type="button" class="btn-d" style="margin:0;color:var(--ac)" onclick="copyPayText()">Copy UPI / Bank</button>
+    </div>
     <button type="button" class="btn-d" onclick="hidePayModal()">Close</button>
   </div>
 </div>
+
 <div class="hdr">
   <div class="brand" onclick="go('home')"><div id="hdrLogo" class="lbox"></div><div style="min-width:0"><h1 id="hdrTitle">DRIVE <span class="ac">&amp;</span> SHINE</h1><div id="hdrSub" class="sub">Balitikuri, Howrah • Master POS</div></div></div>
   <div style="display:flex;align-items:center;gap:5px;flex-shrink:0"><button type="button" id="instBtn" class="smb" style="display:none" onclick="doInstall()">Install</button><span id="connPill" class="pill" onclick="go('studio')">Connecting...</span></div>
 </div>
+
 <div class="wrap">
   <div id="apiBox" class="box" style="display:none;border-color:var(--ac)">
     <div class="btitle">Connect Google Sheet Backend</div>
@@ -86,22 +94,23 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
     <input id="gasIn" placeholder="https://script.google.com/macros/s/.../exec" style="margin-top:7px">
     <button type="button" class="btn-g" onclick="saveGasUrl()">Connect &amp; Sync Studio</button>
   </div>
+
   <section id="rt-home" class="route act">
     <div class="g2" style="margin-bottom:8px">
       <div class="kpi amb"><span>To Receive (Dues)</span><b id="hDue">₹0</b></div>
       <div class="kpi red"><span>To Pay (Labour)</span><b id="hLab">₹0</b></div>
-      <div class="kpi grn"><span>Aaj Sale Collection</span><b id="hCol">₹0</b></div>
-      <div class="kpi gold"><span id="hProfLbl">Aaj Profit (50% Each)</span><b id="hProf">₹0</b></div>
+      <div class="kpi grn"><span>Aaj Cash/UPI Received</span><b id="hCol">₹0</b></div>
+      <div class="kpi gold"><span id="hProfLbl">Aaj Billed Profit (50%)</span><b id="hProf">₹0</b></div>
     </div>
     <div class="box" style="padding:9px 12px">
       <div class="sl"><span>Cashbox / Sahil / Partner</span><b id="hSplit" style="color:#fff">₹0 / ₹0 / ₹0</b></div>
       <div class="sl"><span>Aaj Shop Expense</span><b id="hExp" style="color:#93c5fd">₹0</b></div>
     </div>
     <div class="box">
-      <div class="btitle"><span>Quick Actions</span><span id="roleBadge" class="sub" style="color:var(--ac)">Master Mode</span></div>
+      <div class="btitle"><span>Quick Actions</span><span id="roleBadge" class="sub" style="color:var(--ac);cursor:pointer" onclick="go('studio')">Master Mode</span></div>
       <div class="g3">
         <div class="qact" onclick="go('bill')"><b>+</b>New Sale Bill</div>
-        <div class="qact" onclick="openPayModal()"><b>▣</b>Receive QR/Bank</div>
+        <div class="qact" onclick="openPayModal()"><b>▣</b>Receive Pay</div>
         <div class="qact" onclick="go('parties')"><b>👤</b>Parties</div>
         <div class="qact" onclick="go('expense')"><b>₹</b>Add Expense</div>
         <div class="qact" onclick="go('hisab')"><b>🧾</b>All Bills</div>
@@ -110,11 +119,12 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
     </div>
     <div class="box"><div class="btitle"><span>Recent Invoices</span><button type="button" class="smb" onclick="go('hisab')">View All</button></div><div id="homeTx"><div class="sub">Loading studio ledger...</div></div></div>
   </section>
+
   <section id="rt-bill" class="route">
     <div class="box">
       <div class="btitle"><span>Create Sale Invoice</span><button type="button" class="smb" onclick="go('studio')">+ Menu Rate</button></div>
       <form id="jobForm">
-        <div class="g2"><div><label>1. Party / Customer Name *</label><input id="name" list="partyDL" required placeholder="e.g. Rahul Das"><datalist id="partyDL"></datalist></div><div><label>2. Customer WhatsApp No.</label><input id="phone" type="tel" maxlength="15" placeholder="e.g. 9876543210"></div></div>
+        <div class="g2"><div><label>1. Party / Customer Name *</label><input id="name" list="partyDL" required placeholder="e.g. Rahul Das"><datalist id="partyDL"></datalist></div><div><label>2. Customer WhatsApp No.</label><input id="phone" type="tel" maxlength="15" placeholder="10-digit mobile"></div></div>
         <label id="lblVeh">3. Vehicle Model / Reg No. *</label><input id="vehicle" required placeholder="e.g. Swift WB12AB1234">
         <label>4. Quick Service Tap ya Full Menu</label>
         <div class="chips">
@@ -154,14 +164,14 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
       </form>
       <div id="doneBox">
         <div id="okMsg" style="color:#6ee7a8;font-weight:700;font-size:13px">Saved!</div>
-        <a id="waDirect" class="btn-wa" target="_blank" rel="noopener noreferrer">1. Direct WhatsApp Chat (Customer No.)</a>
+        <a id="waDirect" class="btn-wa" target="_blank" rel="noopener noreferrer">1. Send Bill to Customer WhatsApp</a>
         <div class="g2" style="margin-top:7px"><button type="button" class="btn-b" style="margin:0" onclick="shareLogoBill()">2. Share Logo PNG</button><button type="button" class="btn-d" style="margin:0" onclick="dlPng()">Save PNG + Copy</button></div>
-        <div class="sub" style="margin-top:5px;color:#a7f3d0">Tip: Button 1 seedha customer ke number par bill + payment details kholega. Button 2 se Logo PNG photo bhej sakte ho.</div>
         <img id="pngPrev" alt="Branded Digital Invoice">
         <button type="button" class="btn-d" onclick="resetForm()">+ New Sale Bill</button>
       </div>
     </div>
   </section>
+
   <section id="rt-parties" class="route">
     <div class="box">
       <div class="btitle"><span>Parties &amp; Vehicle Directory</span><span id="pCnt" class="sub">0 Parties</span></div>
@@ -169,6 +179,7 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
       <div id="partyList" style="margin-top:9px"><div class="sub">No parties yet.</div></div>
     </div>
   </section>
+
   <section id="rt-hisab" class="route">
     <div class="box">
       <div class="btitle"><span>Invoices &amp; Dues Ledger</span><button type="button" class="smb" onclick="refreshDash()">Refresh</button></div>
@@ -177,6 +188,7 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
       <div id="jobList" style="margin-top:9px"><div class="sub">Loading...</div></div>
     </div>
   </section>
+
   <section id="rt-expense" class="route">
     <div class="box">
       <div class="btitle">Record Shop Expense</div>
@@ -190,43 +202,44 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
     </div>
     <div class="box"><div class="btitle">Recent Expenses</div><div id="expList"><div class="sub">No expenses yet.</div></div></div>
   </section>
+
   <section id="rt-studio" class="route">
     <div class="box" style="border-color:#3a321a">
       <div class="btitle"><span id="modeTitle">Master Builder Mode (Admin)</span><button type="button" id="lockBtn" class="smb" onclick="toggleClientLock()">Lock Client Mode</button></div>
-      <div id="modeSub" class="sub">Client Mode lock karne par developer/preset options hide ho jayenge aur party ko sirf apna shop profile dikhega.</div>
+      <div id="modeSub" class="sub">Client Mode me customer sirf apna Shop Logo, Payment QR, Bank &amp; Rates edit kar sakta hai; SaaS settings PIN se locked rehti hain.</div>
     </div>
-    <div id="masterOnlyBox" class="box">
-      <div class="btitle"><span>White-Label Client Builder</span><span class="sub">SaaS Mode</span></div>
-      <div class="chips"><button type="button" class="chip" onclick="applyPreset('auto')">Drive &amp; Shine</button><button type="button" class="chip" onclick="applyPreset('salon')">Salon &amp; Spa</button><button type="button" class="chip" onclick="applyPreset('gym')">Fitness Gym</button><button type="button" class="chip" onclick="applyPreset('clinic')">Clinic / Doctor</button><button type="button" class="chip" onclick="applyPreset('store')">Retail Shop</button></div>
-      <label>Apps Script Backend URL (/exec)</label><input id="sGas" placeholder="https://script.google.com/macros/s/.../exec">
+
+    <div class="box">
+      <div class="btitle"><span>Shop Profile, Logo, QR &amp; Bank</span><span class="sub">Editable</span></div>
       <div class="g2"><div><label>Business Name</label><input id="bName"></div><div><label>Tagline / Subtitle</label><input id="bSub"></div></div>
       <label>Address &amp; Phone Line</label><input id="bAddr">
       <div class="g2">
-        <div><label>Brand Emblem</label><select id="bLogo"><option value="car">Sports Coupe (Drive &amp; Shine)</option><option value="salon">Salon Scissors</option><option value="gym">Gym Dumbbell</option><option value="clinic">Medical Cross</option><option value="store">Retail Storefront</option></select></div>
-        <div><label>Accent Theme</label><select id="bCol"><option value="#d4af37">Champagne Gold</option><option value="#10b981">Emerald Green</option><option value="#3b82f6">Royal Blue</option><option value="#ef4444">Crimson Red</option></select></div>
+        <div><label>Upload Shop Logo (PNG/JPG)</label><input type="file" accept="image/*" onchange="upAsset(this,'logo')"><img id="logoTh" class="prev-th" alt="Logo"><button type="button" id="clrLogo" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('logo')">Remove Logo</button></div>
+        <div><label>Upload Official Payment QR</label><input type="file" accept="image/*" onchange="upAsset(this,'qr')"><img id="qrTh" class="prev-th" alt="Payment QR"><button type="button" id="clrQr" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('qr')">Remove QR</button></div>
       </div>
-      <div class="g2">
-        <div><label>Upload Custom Logo (PNG/JPG)</label><input type="file" accept="image/*" onchange="upAsset(this,'logo')"><img id="logoTh" class="prev-th" alt="Logo"><button type="button" id="clrLogo" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('logo')">Remove Logo</button></div>
-        <div><label>Admin PIN (4-Digit)</label><input id="bPin" maxlength="6" placeholder="2060"></div>
-      </div>
-      <div class="g2"><div><label>Item Field Label</label><input id="bItemLbl"></div><div><label>50-50 Partner Split</label><select id="bSplit"><option value="1">ON (50-50 Split)</option><option value="0">OFF (Solo Owner)</option></select></div></div>
-      <label>Google Sheet Link (Optional)</label><input id="sUrl">
-      <button type="button" class="btn-d" style="color:var(--ac);border:1px solid #4a3f1d" onclick="copyClientLink()">Copy 1-Tap Client Setup Link</button>
-    </div>
-    <div class="box">
-      <div class="btitle"><span>Shop Payment, QR &amp; Bank Details</span><span class="sub">On Every Bill</span></div>
-      <label>Shop UPI ID (e.g. 6292070697@ybl)</label><input id="sUpi" placeholder="6292070697@ybl">
-      <label>Upload Payment QR Code Photo (GPay / PhonePe / Bank QR)</label>
-      <input type="file" accept="image/*" onchange="upAsset(this,'qr')">
-      <img id="qrTh" class="prev-th" alt="Payment QR">
-      <button type="button" id="clrQr" class="smb" style="display:none;margin-top:4px" onclick="clrAsset('qr')">Remove Uploaded QR</button>
+      <div class="sub" style="margin-top:4px">QR sirf tabhi bill par aayega jab aap apna official GPay/PhonePe/Bank QR photo upload karenge.</div>
+      <label>Shop UPI ID (Text + Copy par dikhega)</label><input id="sUpi" placeholder="e.g. 6292070697@ybl">
       <div class="g2"><div><label>Account Holder Name</label><input id="bkHold" placeholder="e.g. Sahil Parveez"></div><div><label>Bank Name</label><input id="bkName" placeholder="e.g. SBI / HDFC"></div></div>
       <div class="g2"><div><label>Account Number</label><input id="bkAcc" placeholder="e.g. 12345678901"></div><div><label>IFSC Code</label><input id="bkIfsc" placeholder="e.g. SBIN0001234"></div></div>
       <label>Google Maps Review Link</label><input id="sRev" placeholder="https://maps.app.goo.gl/...">
       <div class="g2"><div><label>Instagram / Handle</label><input id="bSoc"></div><div><label>Closing Report Email</label><input id="sEmail" type="email"></div></div>
-      <button type="button" class="btn-b" onclick="saveCfg()">Save All Brand &amp; Payment Settings</button>
+      <button type="button" class="btn-b" onclick="saveCfg()">Save Shop Profile &amp; Payment Info</button>
       <div class="g2" style="margin-top:7px"><button type="button" id="trigBtn" class="btn-d" style="margin:0" onclick="toggleTrig()">9:30 PM Auto Report</button><button type="button" class="btn-d" style="margin:0;color:#6ee7a8" onclick="testEmail()">Send Report Now</button></div>
     </div>
+
+    <div id="masterOnlyBox" class="box" style="border-color:#2e3a59">
+      <div class="btitle"><span>Master SaaS White-Label Controls</span><span class="sub">Admin Only</span></div>
+      <div class="chips"><button type="button" class="chip" onclick="applyPreset('auto')">Drive &amp; Shine</button><button type="button" class="chip" onclick="applyPreset('salon')">Salon &amp; Spa</button><button type="button" class="chip" onclick="applyPreset('gym')">Fitness Gym</button><button type="button" class="chip" onclick="applyPreset('clinic')">Clinic / Doctor</button><button type="button" class="chip" onclick="applyPreset('store')">Retail Shop</button></div>
+      <label>Apps Script Backend URL (/exec)</label><input id="sGas" placeholder="https://script.google.com/macros/s/.../exec">
+      <div class="g2">
+        <div><label>Default Emblem (If No Logo)</label><select id="bLogo"><option value="car">Sports Coupe</option><option value="salon">Salon Scissors</option><option value="gym">Gym Dumbbell</option><option value="clinic">Medical Cross</option><option value="store">Retail Storefront</option></select></div>
+        <div><label>Accent Theme</label><select id="bCol"><option value="#d4af37">Champagne Gold</option><option value="#10b981">Emerald Green</option><option value="#3b82f6">Royal Blue</option><option value="#ef4444">Crimson Red</option></select></div>
+      </div>
+      <div class="g2"><div><label>Item Field Label</label><input id="bItemLbl"></div><div><label>50-50 Partner Split</label><select id="bSplit"><option value="1">ON (50-50 Split)</option><option value="0">OFF (Solo Owner)</option></select></div></div>
+      <div class="g2"><div><label>Admin Unlock PIN</label><input id="bPin" maxlength="6" placeholder="2060"></div><div><label>Google Sheet Link</label><input id="sUrl" placeholder="Optional"></div></div>
+      <button type="button" class="btn-d" style="color:var(--ac);border:1px solid #4a3f1d" onclick="copyClientLink()">Share 1-Tap Client Setup Link</button>
+    </div>
+
     <div class="box">
       <div class="btitle"><span>Service Rate Master</span><button type="button" class="smb" onclick="tog('pkgMgr')">+ Add Service</button></div>
       <div id="pkgMgr" style="display:block">
@@ -239,6 +252,7 @@ button,.wa{width:100%;padding:11px;border:none;border-radius:10px;font-size:13px
     </div>
   </section>
 </div>
+
 <nav class="nav">
   <button type="button" id="nav-home" class="nb act" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>Home</button>
   <button type="button" id="nav-bill" class="nb" onclick="go('bill')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>+ Sale</button>
@@ -275,11 +289,11 @@ function logoSvg(type,col){
   return '<svg width="52" height="26" viewBox="0 0 180 72" fill="none"><path d="M10 48 C30 28, 64 12, 108 12 C136 12, 156 22, 172 38 L160 42 C145 28, 125 20, 102 20 C68 20, 42 32, 22 49 Z" fill="'+col+'"/><path d="M58 28 C80 19, 112 19, 134 29 L120 33 C102 26, 80 26, 62 33 Z" fill="#f7e39c"/><path d="M18 53 L162 53" stroke="'+col+'" stroke-width="3" stroke-linecap="round"/><path d="M42 59 L138 59" stroke="#f7e39c" stroke-width="1.8" stroke-linecap="round"/></svg>';
 }
 function loadAssets(){assets.logo=localStorage.getItem('DS_LOGO_IMG')||'';assets.qr=localStorage.getItem('DS_QR_IMG')||'';$('logoTh').src=assets.logo||'';$('logoTh').style.display=assets.logo?'block':'none';$('clrLogo').style.display=assets.logo?'inline-block':'none';$('qrTh').src=assets.qr||'';$('qrTh').style.display=assets.qr?'block':'none';$('clrQr').style.display=assets.qr?'inline-block':'none';}
-function upAsset(inp,kind){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(ev){var im=new Image();im.onload=function(){var max=kind==='logo'?180:260,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);var data=c.toDataURL('image/png');assets[kind]=data;localStorage.setItem(kind==='logo'?'DS_LOGO_IMG':'DS_QR_IMG',data);loadAssets();applyBrand();toast((kind==='logo'?'Custom Logo':'Payment QR')+' uploaded!');};im.src=ev.target.result;};rd.readAsDataURL(f);}
+function upAsset(inp,kind){var f=inp.files&&inp.files[0];if(!f)return;var rd=new FileReader();rd.onload=function(ev){var im=new Image();im.onload=function(){var max=kind==='logo'?200:320,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);var data=c.toDataURL('image/png');assets[kind]=data;localStorage.setItem(kind==='logo'?'DS_LOGO_IMG':'DS_QR_IMG',data);loadAssets();applyBrand();toast((kind==='logo'?'Shop Logo':'Official QR')+' saved!');};im.src=ev.target.result;};rd.readAsDataURL(f);}
 function clrAsset(kind){assets[kind]='';localStorage.removeItem(kind==='logo'?'DS_LOGO_IMG':'DS_QR_IMG');loadAssets();applyBrand();toast('Removed!');}
-function applyClientModeUI(){var locked=brand.locked==='1';$('masterOnlyBox').style.display=locked?'none':'block';$('modeTitle').innerText=locked?'Client Shop Profile (Locked)':'Master Builder Mode (Admin)';$('modeSub').innerText=locked?'Shop profile active. Master white-label controls locked.':'Client Mode lock karne par party ko sirf apna shop profile dikhega.';$('lockBtn').innerText=locked?'Unlock Master':'Lock Client Mode';$('roleBadge').innerText=locked?'Shop Mode':'Master Mode';}
-function toggleClientLock(){if(brand.locked==='1'){$('modeSub').innerHTML='Enter 4-Digit Admin PIN: <input id="pinTry" type="password" maxlength="6" style="width:110px;display:inline-block;padding:5px 8px;margin:0 4px"> <button type="button" class="smb" onclick="verifyPin()">Unlock</button>';return;}brand.pin=$('bPin').value.trim()||brand.pin||'2060';brand.locked='1';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Client Mode Locked! PIN: '+brand.pin);}
-function verifyPin(){var v=($('pinTry')?$('pinTry').value.trim():'');if(v===(brand.pin||'2060')){brand.locked='0';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Master Mode Unlocked!');}else toast('Wrong PIN!');}
+function applyClientModeUI(){var locked=brand.locked==='1';$('masterOnlyBox').style.display=locked?'none':'block';$('modeTitle').innerText=locked?'Client Shop Profile (PIN Locked)':'Master Builder Mode (Admin)';$('modeSub').innerText=locked?'Shop Logo, Payment QR, Bank & Rates editable hain. SaaS settings locked hain.':'Client Mode me customer sirf apna Shop Logo, Payment QR, Bank & Rates edit kar sakta hai.';$('lockBtn').innerText=locked?'Unlock Admin':'Lock Client Mode';$('roleBadge').innerText=locked?'Shop Mode':'Master Mode';}
+function toggleClientLock(){if(brand.locked==='1'){$('modeSub').innerHTML='Enter Admin PIN: <input id="pinTry" type="password" maxlength="6" style="width:105px;display:inline-block;padding:5px 8px;margin:0 4px"> <button type="button" class="smb" onclick="verifyPin()">Unlock</button>';return;}brand.pin=$('bPin').value.trim()||brand.pin||'2060';brand.locked='1';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Client Mode Locked! PIN: '+brand.pin);}
+function verifyPin(){var v=($('pinTry')?$('pinTry').value.trim():'');if(v===(brand.pin||'2060')){brand.locked='0';localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyClientModeUI();toast('Master Builder Unlocked!');}else toast('Wrong PIN!');}
 function copyClientLink(){var pack={g:getGasUrl(),b:{name:$('bName').value.trim(),sub:$('bSub').value.trim(),addr:$('bAddr').value.trim(),logo:$('bLogo').value,col:$('bCol').value,itemLbl:$('bItemLbl').value.trim(),split:$('bSplit').value,soc:$('bSoc').value.trim(),bkHold:$('bkHold').value.trim(),bkName:$('bkName').value.trim(),bkAcc:$('bkAcc').value.trim(),bkIfsc:$('bkIfsc').value.trim(),locked:'1',pin:$('bPin').value.trim()||'2060'},u:$('sUpi').value.trim(),r:$('sRev').value.trim()};var url=location.origin+location.pathname+'#cfg='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(pack)))));if(navigator.clipboard)navigator.clipboard.writeText(url).catch(function(){});window.open(waDirectUrl('','Aapka Custom Digital Billing & Google Review App ready hai! Is link ko Chrome me khol kar Install App dabao:\n'+url),'_blank');toast('Client Setup Link copied & ready!');}
 function checkHashCfg(){if(location.hash.indexOf('#cfg=')!==0)return;try{var obj=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(5))))));if(obj.g)localStorage.setItem('DS_GAS_URL',obj.g);if(obj.b){brand=Object.assign({},brand,obj.b);localStorage.setItem('DS_BRAND',JSON.stringify(brand));}if(obj.u)cfg.upiId=obj.u;if(obj.r)cfg.reviewUrl=obj.r;history.replaceState(null,'',location.pathname);toast('Client App Auto-Configured!');}catch(e){}}
 function applyBrand(){
@@ -287,7 +301,7 @@ function applyBrand(){
   document.documentElement.style.setProperty('--ac',brand.col||'#d4af37');$('hdrLogo').innerHTML=assets.logo?('<img src="'+assets.logo+'" alt="Logo">'):logoSvg(brand.logo||'car',brand.col||'#d4af37');
   var nm=(brand.name||'DRIVE & SHINE').toUpperCase();$('hdrTitle').innerHTML=nm.indexOf('&')>-1?nm.replace('&','<span class="ac">&amp;</span>'):esc(nm);
   $('hdrSub').innerText=(brand.addr||'Balitikuri, Howrah').split('|')[0].trim()+' • Master POS';$('lblVeh').innerText='3. '+(brand.itemLbl||'Vehicle Model / Reg No.')+' *';
-  $('hProfLbl').innerText=brand.split==='0'?'Aaj Net Profit':'Aaj Profit (50% Each)';
+  $('hProfLbl').innerText=brand.split==='0'?'Aaj Billed Profit':'Aaj Billed Profit (50%)';
   $('bName').value=brand.name||'';$('bSub').value=brand.sub||'';$('bAddr').value=brand.addr||'';$('bLogo').value=brand.logo||'car';$('bCol').value=brand.col||'#d4af37';$('bItemLbl').value=brand.itemLbl||'Vehicle Model / Reg No.';$('bSplit').value=brand.split||'1';$('bSoc').value=brand.soc||'';$('bPin').value=brand.pin||'2060';$('bkHold').value=brand.bkHold||'';$('bkName').value=brand.bkName||'';$('bkAcc').value=brand.bkAcc||'';$('bkIfsc').value=brand.bkIfsc||'';applyClientModeUI();
 }
 function applyPreset(k){if(!PRESETS[k])return;brand=Object.assign({},brand,PRESETS[k]);applyBrand();toast('Preset loaded: '+brand.name+' (Tap Save below)');}
@@ -300,34 +314,8 @@ function syncPreWash(){var p1=pkgMap[$('pkg').value]||null;$('pwCost').value=($(
 function onPayStatus(){$('paidRow').style.display=($('paymentStatus').value==='Advance / Partial')?'block':'none';calc();}
 function calc(){var r1=Number($('customRate').value)||0,r2=Number($('addonRate').value)||0,disc=Number($('discount').value)||0,sub=r1+r2,fin=Math.max(0,sub-disc),st=$('paymentStatus').value,paid=st==='Full Paid'?fin:(st==='Pending'?0:Math.min(fin,Math.max(0,Number($('amtPaid').value)||0))),due=Math.max(0,fin-paid),cost=(Number($('pwCost').value)||0)+(Number($('chemCost').value)||0)+(Number($('maintCost').value)||0)+(Number($('labCost').value)||0)+(Number($('extraExpense').value)||0),prof=fin-cost;$('subShow').innerText=fmt(sub);$('discShow').innerText='-'+fmt(disc);$('finShow').innerText=fmt(fin);$('costShow').innerText='Est. Cost: '+fmt(cost);$('profShow').innerText=brand.split==='0'?('Net Profit: '+fmt(prof)):('Profit: '+fmt(prof)+' (50%: '+fmt(Math.round(prof/2))+')');var ds=$('dueShow');if(st!=='Full Paid'){ds.style.display='flex';ds.innerHTML='<span>Paid Today: '+fmt(paid)+'</span><span>Due: '+fmt(due)+'</span>';}else ds.style.display='none';return {r1:r1,r2:r2,sub:sub,disc:disc,fin:fin,paid:paid,due:due,cost:cost,prof:prof};}
 function prepImg(inp,key){var f=inp.files&&inp.files[0],stEl=$(key==='before'?'stBefore':'stAfter');if(!f){photos[key]='';stEl.innerText='None';return;}var rd=new FileReader();rd.onerror=function(){photos[key]='';stEl.innerText='Skipped';};rd.onload=function(ev){var im=new Image();im.onerror=function(){photos[key]='';stEl.innerText='Skipped';};im.onload=function(){var max=900,w=im.width,h=im.height;if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}var c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);photos[key]=c.toDataURL('image/jpeg',0.72);stEl.innerText='Ready (~'+Math.round(photos[key].length*0.75/1024)+'KB)';};im.src=ev.target.result;};rd.readAsDataURL(f);}
-function qrMatrix(txt){
-  var raw=[];for(var i=0;i<txt.length;i++)raw.push(txt.charCodeAt(i)&255);
-  var caps=[[1,21,19,7,[]],[2,25,34,10,[6,18]],[3,29,55,15,[6,22]],[4,33,80,20,[6,26]]],ch=null;
-  for(var k=0;k<caps.length;k++)if(raw.length+2<=caps[k][2]){ch=caps[k];break;}if(!ch)return null;
-  var sz=ch[1],dcw=ch[2],ecw=ch[3],al=ch[4],bits=[0,1,0,0];
-  for(var b=7;b>=0;b--)bits.push((raw.length>>b)&1);for(var j=0;j<raw.length;j++)for(var b=7;b>=0;b--)bits.push((raw[j]>>b)&1);
-  for(var z=0;z<Math.min(4,dcw*8-bits.length);z++)bits.push(0);while(bits.length%8)bits.push(0);
-  var db=[];for(var i=0;i<bits.length;i+=8){var v=0;for(var b=0;b<8;b++)v=(v<<1)|bits[i+b];db.push(v);}
-  var pt=0;while(db.length<dcw){db.push(pt?0x11:0xEC);pt^=1;}
-  var ge=new Array(512),gl=new Array(256),x=1;for(var i=0;i<255;i++){ge[i]=x;gl[x]=i;x<<=1;if(x&256)x^=0x11d;}for(var i=255;i<512;i++)ge[i]=ge[i-255];
-  function gm(a,b){return(!a||!b)?0:ge[gl[a]+gl[b]];}
-  var gen=[1];for(var i=0;i<ecw;i++){var ng=new Array(gen.length+1).fill(0);for(var j=0;j<gen.length;j++){ng[j]^=gen[j];ng[j+1]^=gm(gen[j],ge[i]);}gen=ng;}
-  var rem=db.concat(new Array(ecw).fill(0));for(var i=0;i<db.length;i++){var c=rem[i];if(c)for(var j=1;j<gen.length;j++)rem[i+j]^=gm(gen[j],c);}
-  var cw=db.concat(rem.slice(db.length)),mat=[],fn=[];for(var r=0;r<sz;r++){mat.push(new Array(sz).fill(0));fn.push(new Array(sz).fill(false));}
-  function sm(r,c,v,f){if(r>=0&&r<sz&&c>=0&&c<sz){mat[r][c]=v?1:0;if(f)fn[r][c]=true;}}
-  function pf(r0,c0){for(var dr=-1;dr<=7;dr++)for(var dc=-1;dc<=7;dc++){var d=(dr>=0&&dr<=6&&dc>=0&&dc<=6)&&(dr===0||dr===6||dc===0||dc===6||(dr>=2&&dr<=4&&dc>=2&&dc<=4));sm(r0+dr,c0+dc,d,true);}}
-  pf(0,0);pf(0,sz-7);pf(sz-7,0);
-  for(var a=0;a<al.length;a++)for(var b=0;b<al.length;b++){var ar=al[a],ac=al[b];if((ar===6&&ac===6)||(ar===6&&ac===sz-7)||(ar===sz-7&&ac===6))continue;for(var dr=-2;dr<=2;dr++)for(var dc=-2;dc<=2;dc++)sm(ar+dr,ac+dc,Math.abs(dr)===2||Math.abs(dc)===2||(!dr&&!dc),true);}
-  for(var i=8;i<sz-8;i++){sm(6,i,i%2===0,true);sm(i,6,i%2===0,true);}sm(sz-8,8,1,true);
-  for(var i=0;i<9;i++)if(i!==6){fn[8][i]=true;fn[i][8]=true;}for(var i=0;i<8;i++){fn[8][sz-1-i]=true;if(i<7)fn[sz-1-i][8]=true;}
-  var ab=[];for(var i=0;i<cw.length;i++)for(var b=7;b>=0;b--)ab.push((cw[i]>>b)&1);
-  var bi=0,up=true,col=sz-1;while(col>0){if(col===6)col--;for(var s=0;s<sz;s++){var r=up?(sz-1-s):s;for(var dc=0;dc>=-1;dc--){var c=col+dc;if(!fn[r][c]){var bt=bi<ab.length?ab[bi++]:0;mat[r][c]=bt^(((r+c)%2===0)?1:0);}}}up=!up;col-=2;}
-  var fb=0x77c4;for(var i=0;i<6;i++){var bt=(fb>>(14-i))&1;mat[8][i]=bt;mat[sz-1-i][8]=bt;}
-  mat[8][7]=(fb>>8)&1;mat[sz-7][8]=(fb>>8)&1;mat[8][8]=(fb>>7)&1;mat[8][sz-8]=(fb>>7)&1;mat[7][8]=(fb>>6)&1;mat[8][sz-7]=(fb>>6)&1;
-  for(var i=0;i<6;i++){var bt=(fb>>(5-i))&1;mat[5-i][8]=bt;mat[8][sz-6+i]=bt;}return mat;
-}
 function drawHeaderEmblem(x,ac,cb){
-  if(assets.logo){var im=new Image();im.onload=function(){var maxW=140,maxH=66,w=im.width,h=im.height,sc=Math.min(maxW/w,maxH/h);w=Math.round(w*sc);h=Math.round(h*sc);x.drawImage(im,380-Math.round(w/2),38+Math.round((66-h)/2),w,h);if(cb)cb();};im.onerror=function(){drawCoupe(x,ac);if(cb)cb();};im.src=assets.logo;return;}
+  if(assets.logo){var im=new Image();im.onload=function(){var maxW=144,maxH=66,w=im.width,h=im.height,sc=Math.min(maxW/w,maxH/h);w=Math.round(w*sc);h=Math.round(h*sc);x.drawImage(im,380-Math.round(w/2),38+Math.round((66-h)/2),w,h);if(cb)cb();};im.onerror=function(){drawCoupe(x,ac);if(cb)cb();};im.src=assets.logo;return;}
   drawCoupe(x,ac);if(cb)cb();
 }
 function drawCoupe(x,ac){
@@ -354,17 +342,26 @@ function makePng(d,res,b){
   var qy=sy+34,hasBank=brand.bkAcc&&brand.bkIfsc;
   function finishPng(){x.textAlign='center';x.fillStyle='#a0a0ae';x.font='15px system-ui,sans-serif';x.fillText((brand.soc||'@driveandshine.studio')+'  •  Digital Verified Invoice',380,1065);x.fillText('Thank you for choosing '+(brand.name||'Drive & Shine')+'!',380,1092);lastPng=c.toDataURL('image/png');lastInvNo=res.invNo;var pv=$('pngPrev');pv.src=lastPng;pv.style.display='block';}
   function drawPaymentZone(cb2){
-    var rx=226,ry=qy+28;
-    if(cfg.upiId||hasBank){
-      x.textAlign='left';x.fillStyle=ac;x.font='bold 16px system-ui,sans-serif';x.fillText('PAYMENT & BANK DETAILS',rx,ry);ry+=26;
-      if(cfg.upiId){x.fillStyle='#fff';x.font='600 15px system-ui,sans-serif';x.fillText('UPI ID: '+cfg.upiId,rx,ry);ry+=24;}
-      if(brand.bkHold){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('A/C Name: '+brand.bkHold,rx,ry);ry+=21;}
-      if(brand.bkName){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('Bank: '+brand.bkName,rx,ry);ry+=21;}
-      if(brand.bkAcc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('A/C No: '+brand.bkAcc,rx,ry);ry+=21;}
-      if(brand.bkIfsc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('IFSC: '+brand.bkIfsc,rx,ry);}
+    if(assets.qr){
+      var qi=new Image();
+      qi.onload=function(){
+        x.fillStyle='#fff';x.fillRect(54,qy-4,152,152);x.drawImage(qi,60,qy+2,140,140);
+        var rx=226,ry=qy+28;x.textAlign='left';x.fillStyle=ac;x.font='bold 16px system-ui,sans-serif';x.fillText('SCAN OFFICIAL QR OR TRANSFER',rx,ry);ry+=26;
+        if(cfg.upiId){x.fillStyle='#fff';x.font='600 15px system-ui,sans-serif';x.fillText('UPI ID: '+cfg.upiId,rx,ry);ry+=24;}
+        if(brand.bkHold){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('A/C Name: '+brand.bkHold,rx,ry);ry+=21;}
+        if(brand.bkName){x.fillStyle='#d0d0dc';x.font='14px system-ui,sans-serif';x.fillText('Bank: '+brand.bkName,rx,ry);ry+=21;}
+        if(brand.bkAcc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('A/C No: '+brand.bkAcc,rx,ry);ry+=21;}
+        if(brand.bkIfsc){x.fillStyle='#fff';x.font='600 14px system-ui,sans-serif';x.fillText('IFSC: '+brand.bkIfsc,rx,ry);}
+        cb2();
+      };
+      qi.onerror=function(){cb2();};qi.src=assets.qr;return;
     }
-    if(assets.qr){var qi=new Image();qi.onload=function(){x.fillStyle='#fff';x.fillRect(54,qy-4,148,148);x.drawImage(qi,60,qy+2,136,136);cb2();};qi.onerror=function(){cb2();};qi.src=assets.qr;return;}
-    if(cfg.upiId){var payAmt=res.due>0?res.due:res.fin,qm=qrMatrix('upi://pay?pa='+encodeURIComponent(cfg.upiId)+'&pn='+encodeURIComponent((brand.name||'Studio').slice(0,18))+'&am='+payAmt+'&cu=INR');if(qm){var qsz=qm.length,cs=Math.floor(132/qsz),qx=62;x.fillStyle='#fff';x.fillRect(qx-8,qy-6,qsz*cs+16,qsz*cs+16);x.fillStyle='#000';for(var r=0;r<qsz;r++)for(var cl=0;cl<qsz;cl++)if(qm[r][cl])x.fillRect(qx+cl*cs,qy+2+r*cs,cs,cs);}}
+    if(cfg.upiId||hasBank){
+      var cy=qy+32;x.textAlign='center';x.fillStyle=ac;x.font='bold 17px system-ui,sans-serif';x.fillText('PAYMENT & BANK TRANSFER DETAILS',380,cy);cy+=28;
+      if(cfg.upiId){x.fillStyle='#fff';x.font='bold 17px system-ui,sans-serif';x.fillText('UPI ID: '+cfg.upiId,380,cy);cy+=26;}
+      if(brand.bkHold||brand.bkName){x.fillStyle='#d0d0dc';x.font='15px system-ui,sans-serif';x.fillText([brand.bkHold,brand.bkName].filter(Boolean).join('  •  '),380,cy);cy+=24;}
+      if(brand.bkAcc||brand.bkIfsc){x.fillStyle='#fff';x.font='600 15px system-ui,sans-serif';x.fillText((brand.bkAcc?'A/C: '+brand.bkAcc:'')+(brand.bkIfsc?'   |   IFSC: '+brand.bkIfsc:''),380,cy);}
+    }
     cb2();
   }
   drawHeaderEmblem(x,ac,function(){drawPaymentZone(finishPng);});
@@ -373,20 +370,26 @@ function bankTextBlock(){var lines=[];if(cfg.upiId)lines.push('UPI ID: '+cfg.upi
 function buildWaText(d,invNo,dt,fin,paid,due){return '*'+(brand.name||'DRIVE & SHINE')+' — DIGITAL INVOICE*\n'+(brand.addr||'Balitikuri, Howrah | Ph: 6292070697')+'\n--------------------------------\nInvoice: '+invNo+'  |  Date: '+dt+'\nCustomer: '+d.name+'\n'+(brand.itemLbl||'Vehicle').split(' ')[0]+': '+d.vehicle+'\nService: '+d.pkg+'\n--------------------------------\n*Final Bill: '+fmt(fin)+'*\nPaid: '+fmt(paid)+(due>0?'\n*Balance Due: '+fmt(due)+'*':'')+bankTextBlock()+'\n--------------------------------'+(brand.soc?'\nInstagram: '+brand.soc:'')+(cfg.reviewUrl?'\nRate us on Google: '+cfg.reviewUrl:'')+'\nThank you for visiting '+(brand.name||'Drive & Shine')+'!';}
 function openPayModal(){
   $('pmTitle').innerText=(brand.name||'DRIVE & SHINE').toUpperCase()+' — PAYMENT';$('pmSub').innerText=(brand.addr||'Balitikuri, Howrah').split('|')[0].trim();var qa=$('pmQrArea');qa.innerHTML='';
-  if(assets.qr){qa.innerHTML='<img src="'+assets.qr+'" style="width:190px;height:190px;object-fit:contain;display:block" alt="Payment QR">';}
-  else if(cfg.upiId){var qm=qrMatrix('upi://pay?pa='+encodeURIComponent(cfg.upiId)+'&pn='+encodeURIComponent((brand.name||'Studio').slice(0,18))+'&cu=INR');if(qm){var cv=document.createElement('canvas'),sz=qm.length,cs=Math.floor(180/sz);cv.width=sz*cs;cv.height=sz*cs;var cx=cv.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#000';for(var r=0;r<sz;r++)for(var c=0;c<sz;c++)if(qm[r][c])cx.fillRect(c*cs,r*cs,cs,cs);qa.appendChild(cv);}}
-  else{qa.innerHTML='<div style="color:#111;font-size:12px;font-weight:700;padding:20px">Studio tab me UPI ID ya QR upload karein</div>';}
+  if(assets.qr){qa.style.display='inline-block';qa.innerHTML='<img src="'+assets.qr+'" style="width:195px;height:195px;object-fit:contain;display:block" alt="Official Payment QR">';}
+  else{qa.style.display='none';}
   var det=[];if(cfg.upiId)det.push('<b>UPI ID:</b> '+esc(cfg.upiId));if(brand.bkHold)det.push('<b>A/C Holder:</b> '+esc(brand.bkHold));if(brand.bkName)det.push('<b>Bank:</b> '+esc(brand.bkName));if(brand.bkAcc)det.push('<b>Account No:</b> '+esc(brand.bkAcc));if(brand.bkIfsc)det.push('<b>IFSC Code:</b> '+esc(brand.bkIfsc));
-  $('pmDetails').innerHTML=det.length?det.join('<br>'):'Studio tab me UPI / Bank Details save karein.';$('payModal').style.display='flex';
+  $('pmDetails').innerHTML=det.length?det.join('<br>'):'Studio tab me apna Official QR photo, UPI ID ya Bank Details upload karke Save karein.';$('payModal').style.display='flex';
 }
-function sharePayDetails(){var txt='*'+(brand.name||'DRIVE & SHINE')+' — PAYMENT DETAILS*'+bankTextBlock();if(assets.qr){fetch(assets.qr).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'Payment-QR.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:'Payment QR',text:txt});throw new Error('fb');}).catch(function(){window.open(waDirectUrl('',txt),'_blank');});}else{window.open(waDirectUrl('',txt),'_blank');}}
+function copyPayText(){var txt=bankTextBlock().trim()||('UPI ID: '+(cfg.upiId||'Not set'));if(navigator.clipboard)navigator.clipboard.writeText(txt).catch(function(){});toast('UPI & Bank Details copied!');}
+function sharePayDetails(){var txt='*'+(brand.name||'DRIVE & SHINE')+' — PAYMENT DETAILS*'+bankTextBlock();if(assets.qr){fetch(assets.qr).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],'Official-Payment-QR.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:'Official Payment QR',text:txt});throw new Error('fb');}).catch(function(){window.open(waDirectUrl('',txt),'_blank');});}else{window.open(waDirectUrl('',txt),'_blank');}}
 function shareLogoBill(){if(!lastPng)return;fetch(lastPng).then(function(r){return r.blob();}).then(function(bl){var f=new File([bl],lastInvNo+'.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:lastInvNo+' Invoice',text:lastInv});throw new Error('fb');}).catch(function(){dlPng();window.open($('waDirect').href,'_blank');});}
 function dlPng(){if(!lastPng)return;var a=document.createElement('a');a.href=lastPng;a.download=lastInvNo+'.png';document.body.appendChild(a);a.click();document.body.removeChild(a);if(navigator.clipboard)navigator.clipboard.writeText(lastInv).catch(function(){});toast('Logo PNG saved & Bill Text copied!');}
-function reopenBill(idx){if(!dashData||!dashData.jobs||!dashData.jobs[idx])return;var j=dashData.jobs[idx],nm=j.cust.split(' (')[0],d={name:nm,phone:j.phone,vehicle:j.veh,pkg:j.pkg,addon:'None',paymentMode:'UPI'},res={invNo:j.inv,date:j.date,fin:j.bill,paid:j.paid,due:j.due},b={sub:j.bill,disc:0};lastInv=buildWaText(d,j.inv,j.date,j.bill,j.paid,j.due);$('waDirect').href=waDirectUrl(j.phone,lastInv);$('waDirect').innerText=cleanPhone(j.phone)?('1. Direct Chat: '+nm+' ('+cleanPhone(j.phone)+')'):'1. Open WhatsApp (Select Contact)';$('okMsg').innerText='Loaded '+j.inv+' ('+nm+') — Ready to share!';makePng(d,res,b);$('doneBox').style.display='block';go('bill');setTimeout(function(){$('doneBox').scrollIntoView({behavior:'smooth'});},120);}
+function reopenBill(idx){if(!dashData||!dashData.jobs||!dashData.jobs[idx])return;var j=dashData.jobs[idx],nm=j.cust.split(' (')[0],d={name:nm,phone:j.phone,vehicle:j.veh,pkg:j.pkg,addon:'None',paymentMode:'UPI'},res={invNo:j.inv,date:j.date,fin:j.bill,paid:j.paid,due:j.due},b={sub:j.bill,disc:0};lastInv=buildWaText(d,j.inv,j.date,j.bill,j.paid,j.due);$('waDirect').href=waDirectUrl(j.phone,lastInv);$('waDirect').innerText=cleanPhone(j.phone)?('1. Send to '+nm+' ('+cleanPhone(j.phone)+')'):'1. Open WhatsApp (Select Contact)';$('okMsg').innerText='Loaded '+j.inv+' ('+nm+') — Ready to share!';makePng(d,res,b);$('doneBox').style.display='block';go('bill');setTimeout(function(){$('doneBox').scrollIntoView({behavior:'smooth'});},120);}
 function setFilter(f){jobFilter=f;['all','due','lab'].forEach(function(k){$('f-'+k).className='chip'+(k===f?' on':'');});renderJobs();}
-function txCardHtml(j,idx){var nm=j.cust.split(' (')[0],dm='Namaste '+nm+' ji, '+(brand.name||'Drive & Shine')+' se reminder: aapke '+j.veh+' ('+j.inv+') ka balance '+fmt(j.due)+' pending hai.'+bankTextBlock(),rm='Namaste '+nm+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya. Aapka '+j.veh+' kaisa laga?'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'')+(brand.soc?' Follow: '+brand.soc:''),stBdg=j.due>0?'<span class="bdg b-due">DUE '+fmt(j.due)+'</span>':'<span class="bdg b-paid">PAID</span>';return '<div class="tx"><div class="txh"><span>'+esc(j.inv)+' • '+esc(nm)+'</span><span>'+stBdg+' <b style="color:var(--ac);margin-left:4px">'+fmt(j.bill)+'</b></span></div><div class="sub">'+esc(j.date)+' • '+esc(j.veh)+' • '+esc(j.pkg)+'</div><div class="sub">Paid: '+fmt(j.paid)+' ('+esc(j.recBy)+') | Labour: '+esc(j.labPaid)+'</div><div class="acts"><button type="button" class="abtn" style="background:#262632;color:var(--ac)" onclick="reopenBill('+idx+')">Logo Bill</button>'+(j.due>0?'<button type="button" class="abtn b-paid" onclick="actJob('+j.row+',\'CLEAR_DUE\')">Clear Due</button><a class="abtn b-due" target="_blank" href="'+waDirectUrl(j.phone,dm)+'">Due WA</a>':'')+(j.labPaid!=='Paid'&&j.labCost>0?'<button type="button" class="abtn b-lab" onclick="actJob('+j.row+',\'PAY_LABOUR\')">Pay Labour '+fmt(j.labCost)+'</button>':'')+'<a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(j.phone,rm)+'">Review WA</a></div></div>';}
+function txCardHtml(j,idx){
+  var nm=j.cust.split(' (')[0],dm='Namaste '+nm+' ji, '+(brand.name||'Drive & Shine')+' se reminder: aapke '+j.veh+' ('+j.inv+') ka balance '+fmt(j.due)+' pending hai.'+bankTextBlock(),rm='Namaste '+nm+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya. Aapka '+j.veh+' kaisa laga?'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'')+(brand.soc?' Follow: '+brand.soc:''),stBdg=j.due>0?'<span class="bdg b-due">DUE '+fmt(j.due)+'</span>':'<span class="bdg b-paid">PAID</span>';
+  var b1='<button type="button" class="abtn" style="background:#262632;color:var(--ac)" onclick="reopenBill('+idx+')">Logo Bill</button>';
+  var b2=j.due>0?'<button type="button" class="abtn b-paid" onclick="actJob('+j.row+',\'CLEAR_DUE\')">Clear Due</button>':((j.labPaid!=='Paid'&&j.labCost>0)?'<button type="button" class="abtn b-lab" onclick="actJob('+j.row+',\'PAY_LABOUR\')">Pay Lab ₹'+j.labCost+'</button>':'<a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(j.phone,rm)+'">Review WA</a>');
+  var b3=j.due>0?'<a class="abtn b-due" target="_blank" href="'+waDirectUrl(j.phone,dm)+'">Due WA</a>':'<a class="abtn" style="background:#1c2d23;color:#86efac" target="_blank" href="'+waDirectUrl(j.phone,rm)+'">Share WA</a>';
+  return '<div class="tx"><div class="txh"><span>'+esc(j.inv)+' • '+esc(nm)+'</span><span>'+stBdg+' <b style="color:var(--ac);margin-left:4px">'+fmt(j.bill)+'</b></span></div><div class="sub">'+esc(j.date)+' • '+esc(j.veh)+' • '+esc(j.pkg)+'</div><div class="sub">Paid: '+fmt(j.paid)+' ('+esc(j.recBy)+') | Labour: '+esc(j.labPaid)+(j.labPaid!=='Paid'&&j.labCost>0?' (₹'+j.labCost+')':'')+'</div><div class="acts">'+b1+b2+b3+'</div></div>';
+}
 function renderJobs(){var jl=$('jobList');if(!dashData||!dashData.jobs)return;var q=($('jSearch').value||'').toLowerCase().trim(),out=[];dashData.jobs.forEach(function(j,idx){if(jobFilter==='due'&&!(j.due>0))return;if(jobFilter==='lab'&&!(j.labPaid!=='Paid'&&j.labCost>0))return;if(q&&(j.inv+' '+j.cust+' '+j.veh+' '+j.pkg).toLowerCase().indexOf(q)===-1)return;out.push(txCardHtml(j,idx));});jl.innerHTML=out.length?out.join(''):'<div class="sub">Koi matching bill nahi mila.</div>';}
-function renderParties(){var pl=$('partyList');if(!dashData||!dashData.jobs)return;var q=($('pSearch').value||'').toLowerCase().trim();partyKeys=Object.keys(partyMap);$('pCnt').innerText=partyKeys.length+' Parties';var out=[];partyKeys.forEach(function(k,idx){var p=partyMap[k];if(q&&(p.name+' '+p.phone+' '+p.veh).toLowerCase().indexOf(q)===-1)return;var rm='Namaste '+p.name+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya.'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'');out.push('<div class="tx"><div class="txh"><span>'+esc(p.name)+(p.phone?' ('+esc(p.phone)+')':'')+'</span><span style="color:var(--ac)">'+fmt(p.spent)+'</span></div><div class="sub">'+esc(p.veh)+' • '+p.visits+' Visit(s) • Due: <b style="color:'+(p.due>0?'#fbbf24':'#6ee7a8')+'">'+fmt(p.due)+'</b></div><div class="acts"><button type="button" class="abtn" style="background:var(--ac);color:#111" onclick="billPartyIdx('+idx+')">+ New Bill</button><a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(p.phone,rm)+'">Review WA</a></div></div>');});pl.innerHTML=out.length?out.join(''):'<div class="sub">Abhi koi party record nahi hai.</div>';}
+function renderParties(){var pl=$('partyList');if(!dashData||!dashData.jobs)return;var q=($('pSearch').value||'').toLowerCase().trim();partyKeys=Object.keys(partyMap);$('pCnt').innerText=partyKeys.length+' Parties';var out=[];partyKeys.forEach(function(k,idx){var p=partyMap[k];if(q&&(p.name+' '+p.phone+' '+p.veh).toLowerCase().indexOf(q)===-1)return;var rm='Namaste '+p.name+' ji! '+(brand.name||'Drive & Shine')+' par visit karne ke liye shukriya.'+(cfg.reviewUrl?' Google Review: '+cfg.reviewUrl:'');out.push('<div class="tx"><div class="txh"><span>'+esc(p.name)+(p.phone?' ('+esc(p.phone)+')':'')+'</span><span style="color:var(--ac)">'+fmt(p.spent)+'</span></div><div class="sub">'+esc(p.veh)+' • '+p.visits+' Visit(s) • Due: <b style="color:'+(p.due>0?'#fbbf24':'#6ee7a8')+'">'+fmt(p.due)+'</b></div><div class="acts" style="grid-template-columns:1fr 1fr"><button type="button" class="abtn" style="background:var(--ac);color:#111" onclick="billPartyIdx('+idx+')">+ New Bill</button><a class="abtn" style="background:#25D366;color:#061a0d" target="_blank" href="'+waDirectUrl(p.phone,rm)+'">Review WA</a></div></div>');});pl.innerHTML=out.length?out.join(''):'<div class="sub">Abhi koi party record nahi hai.</div>';}
 function billPartyIdx(idx){var p=partyMap[partyKeys[idx]];if(!p)return;$('name').value=p.name;$('phone').value=p.phone;$('vehicle').value=p.veh;go('bill');}
 function renderDash(d){if(!d||!d.sum)return;dashData=d;try{localStorage.setItem('DS_DASH_CACHE',JSON.stringify(d));}catch(e){}var s=d.sum;$('hDue').innerText=fmt(s.dues);$('hLab').innerText=fmt(s.labDue);$('hCol').innerText=fmt(s.collected);$('hProf').innerText=brand.split==='0'?fmt(s.profit):(fmt(s.profit)+' ('+fmt(Math.round(s.profit/2))+')');$('hSplit').innerText=fmt(s.cashbox)+' / '+fmt(s.sahil)+' / '+fmt(s.partner);$('hExp').innerText=fmt(s.expToday);partyMap={};var dl=$('partyDL');dl.innerHTML='';d.jobs.forEach(function(j){var nm=j.cust.split(' (')[0],key=(j.phone||nm).toLowerCase();if(!partyMap[key])partyMap[key]={name:nm,phone:j.phone,veh:j.veh,visits:0,spent:0,due:0};partyMap[key].visits++;partyMap[key].spent+=j.bill;partyMap[key].due+=j.due;if(j.veh)partyMap[key].veh=j.veh;});Object.keys(partyMap).forEach(function(k){var o=document.createElement('option');o.value=partyMap[k].name;dl.appendChild(o);});$('homeTx').innerHTML=d.jobs.length?d.jobs.slice(0,4).map(function(j,i){return txCardHtml(j,i);}).join(''):'<div class="sub">Abhi koi invoice nahi hai — "+ Sale" dabakar pehla bill banao.</div>';renderJobs();renderParties();var el=$('expList');el.innerHTML=!d.exps.length?'<div class="sub">Abhi koi expense nahi.</div>':d.exps.map(function(e){return '<div class="tx"><div class="txh"><span>'+esc(e.cat)+' — '+esc(e.desc)+'</span><span style="color:#93c5fd">'+fmt(e.amt)+'</span></div><div class="sub">'+esc(e.date)+' • '+esc(e.by)+' • '+esc(e.st)+'</div></div>';}).join('');}
 function applyInit(res){var cp=$('connPill');if(res&&res.settings){cfg=res.settings;if(cfg.brand){brand=Object.assign({},brand,cfg.brand);localStorage.setItem('DS_BRAND',JSON.stringify(brand));applyBrand();}$('sGas').value=getGasUrl();$('sUpi').value=cfg.upiId||'';$('sRev').value=cfg.reviewUrl||'';$('sEmail').value=cfg.reportEmail||'';$('sUrl').value=cfg.sheetUrl||'';$('trigBtn').innerText=cfg.autoReport?'Auto Report: ON':'9:30 PM Auto Report';}if(res&&res.connected){$('apiBox').style.display='none';cp.className='pill ok';cp.innerText='Live • Connected';if(res.packages&&res.packages.length>0){var m={};DEFAULTS.forEach(function(it){m[it.n]=it;});res.packages.forEach(function(it){m[it.n]=it;});var merged=Object.keys(m).map(function(k){return m[k];});try{localStorage.setItem('DS_PKGS_CACHE',JSON.stringify(merged));}catch(e){}buildMenu(merged);}if(res.dash)renderDash(res.dash);}else{cp.className='pill err';cp.innerText='Setup Needed';$('apiBox').style.display='block';}}
@@ -407,7 +410,7 @@ $('jobForm').addEventListener('submit',function(e){
   var d={name:$('name').value.trim(),phone:phClean,vehicle:$('vehicle').value.trim(),pkg:finalPkg,addon:addonVal,preWash:$('preWash').value,subTotal:b.sub,discount:b.disc,amtPaid:b.paid,pwCost:Number($('pwCost').value)||0,chemCost:Number($('chemCost').value)||0,maintCost:Number($('maintCost').value)||0,labCost:Number($('labCost').value)||0,extraExpense:Number($('extraExpense').value)||0,paymentMode:$('paymentMode').value,paymentStatus:$('paymentStatus').value,receivedBy:$('receivedBy').value,labourPaid:$('labourPaid').value,leadSource:$('leadSource').value,notes:$('notes').value.trim(),photoBefore:photos.before,photoAfter:photos.after};
   apiCall('saveJob',d).then(function(res){
     if(!res.ok)throw new Error(res.error||'Save failed');lastInv=buildWaText(d,res.invNo,res.date,res.fin,res.paid,res.due);
-    $('waDirect').href=waDirectUrl(phClean,lastInv);$('waDirect').innerText=phClean?('1. Direct Chat: '+d.name+' ('+phClean+')'):'1. Open WhatsApp (Select Contact)';
+    $('waDirect').href=waDirectUrl(phClean,lastInv);$('waDirect').innerText=phClean?('1. Send to '+d.name+' ('+phClean+')'):'1. Open WhatsApp (Select Contact)';
     $('okMsg').innerText=res.invNo+' saved! Bill: '+fmt(res.fin)+' | Paid: '+fmt(res.paid)+(res.due>0?' | Due: '+fmt(res.due):'');
     makePng(d,res,b);if(res.dash)renderDash(res.dash);$('doneBox').style.display='block';btn.disabled=false;btn.innerText='Save & Generate Branded Bill';toast('Invoice '+res.invNo+' Ready!');
   }).catch(function(err){toast('Error: '+err.message);btn.disabled=false;btn.innerText='Save & Generate Branded Bill';});
