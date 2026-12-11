@@ -1,6 +1,6 @@
-const CACHE = 'ds-pos-v14';
+const CACHE = 'ds-pos-v15';
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json'])));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './app.js', './manifest.json'])));
   self.skipWaiting();
 });
 self.addEventListener('activate', e => {
@@ -9,9 +9,13 @@ self.addEventListener('activate', e => {
 });
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  e.respondWith(fetch(e.request).then(r => {
-    const cl = r.clone();
-    caches.open(CACHE).then(c => c.put(e.request, cl));
-    return r;
-  }).catch(() => caches.match(e.request)));
+  e.respondWith(
+    fetch(e.request, { cache: 'no-store' }).then(r => {
+      if (r && r.ok) {
+        const cl = r.clone();
+        caches.open(CACHE).then(c => c.put(e.request, cl));
+      }
+      return r;
+    }).catch(() => caches.match(e.request))
+  );
 });
