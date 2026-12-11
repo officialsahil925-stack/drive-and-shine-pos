@@ -1,4 +1,4 @@
-const CACHE = 'ds-pos-v13';
+const CACHE = 'ds-pos-v14';
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.json'])));
   self.skipWaiting();
